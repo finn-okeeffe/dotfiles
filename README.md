@@ -86,8 +86,8 @@ claude mcp remove --scope user obsidian
 
 ## Obsidian vault
 
-The vault lives in the `obsidian_vault` folder on Nextcloud. The Remotely Save plugin
-syncs it with `~/obsidian-vault` on the Windows laptop. Claude reaches it through the
+The vault lives in the `obsidian_vault` folder on Nextcloud. On the Windows laptop,
+Obsidian opens the Nextcloud desktop client's copy (`~/obsidian-vault` links to it). Claude reaches it through the
 claude.ai Watson-Nextcloud connector, so it works in cloud sessions while the laptop is
 off; sign in with `/mcp`. Codex still uses the local `obsidian` server in
 `codex/config.toml`. The `obsidian-save-response` skill uploads images with
