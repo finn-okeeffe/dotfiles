@@ -1,0 +1,7 @@
+interface:
+  display_name: "Run Python on NeSI"
+  short_description: "Run Python programs as Slurm jobs on NeSI, with cost and run reports"
+  default_prompt: "Use $run-python-on-nesi to run this Python program on NeSI."
+
+policy:
+  allow_implicit_invocation: true
