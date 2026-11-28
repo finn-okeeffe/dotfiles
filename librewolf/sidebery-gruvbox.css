@@ -1,0 +1,32 @@
+/* Sidebery — gruvbox dark hard (sourced from dotfiles: librewolf/sidebery-gruvbox.css) */
+:root {
+  --s-frame-bg: #1d2021;
+  --s-frame-fg: #ebdbb2;
+  --s-toolbar-bg: #1d2021;
+  --s-toolbar-fg: #d5c4a1;
+  --s-toolbar-border: #504945;
+  --s-act-el-bg: #3c3836;
+  --s-act-el-fg: #ebdbb2;
+  --s-act-el-border: #cc241d;
+  --s-popup-bg: #282828;
+  --s-popup-fg: #ebdbb2;
+  --s-popup-border: #504945;
+  --s-accent: #cc241d;
+  --status-active: #fb4934;
+  --status-err: #cc241d;
+  --status-ok: #b8bb26;
+  --status-notice: #83a598;
+  --scroll-color: #504945;
+  --scrollbar-color: #504945;
+  --sep-opacity: 0.35;
+}
+
+.SearchPanel input {
+  background: #282828;
+  border-color: #504945;
+  color: #ebdbb2;
+}
+
+.BookmarksPanel .bookmarks-view {
+  padding-top: 2px;
+}

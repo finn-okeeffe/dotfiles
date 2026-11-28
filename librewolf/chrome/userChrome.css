@@ -1,0 +1,191 @@
+/*
+ * userChrome.css — LibreWolf UI theme: Gruvbox Dark Hard
+ * Palette mirrors kitty/colors.gruvbox-dark-hard.conf (ellisonleao/gruvbox.nvim).
+ * Loaded via toolkit.legacyUserProfileCustomizations.stylesheets (see user.js).
+ * Changes apply on restart. Images live in ./img/ (relative paths keep this portable).
+ */
+
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+@namespace html url("http://www.w3.org/1999/xhtml");
+
+:root {
+  /* gruvbox dark hard */
+  --gb-bg0h:   #1d2021;
+  --gb-bg0:    #282828;
+  --gb-bg1:    #3c3836;
+  --gb-bg2:    #504945;
+  --gb-bg3:    #665c54;
+  --gb-fg:     #ebdbb2;
+  --gb-fg2:    #d5c4a1;
+  --gb-gray:   #a89984;
+  --gb-gray2:  #928374;
+  --gb-red:    #cc241d;
+  --gb-red2:   #fb4934;
+  --gb-green:  #98971a;
+  --gb-green2: #b8bb26;
+  --gb-yellow: #d79921;
+  --gb-yellow2:#fabd2f;
+  --gb-blue:   #458588;
+  --gb-blue2:  #83a598;
+  --gb-purple: #b16286;
+  --gb-purple2:#d3869b;
+  --gb-aqua:   #689d6a;
+  --gb-aqua2:  #8ec07c;
+  --gb-orange: #d65d0e;
+  --gb-orange2:#fe8019;
+
+  /* wiring into Firefox's own variables */
+  --toolbar-bgcolor: var(--gb-bg0h) !important;
+  --toolbar-color: var(--gb-fg) !important;
+  --arrowpanel-background: var(--gb-bg0) !important;
+  --arrowpanel-color: var(--gb-fg) !important;
+  --arrowpanel-border-color: var(--gb-bg2) !important;
+  --panel-background: var(--gb-bg0) !important;
+  --panel-color: var(--gb-fg) !important;
+  --sidebar-background-color: var(--gb-bg0h) !important;
+  --urlbar-box-bgcolor: var(--gb-bg0) !important;
+  --lwt-accent-color: var(--gb-bg0h) !important;
+}
+
+/* ── Main toolbar area ─────────────────────────────────────────────── */
+#navigator-toolbox {
+  background: var(--gb-bg0h) !important;
+  color: var(--gb-fg) !important;
+}
+
+#nav-bar {
+  background: var(--gb-bg0h) !important;
+  color: var(--gb-fg) !important;
+  border-bottom: 1px solid var(--gb-bg2) !important;
+}
+
+/* toolbar buttons */
+#nav-bar .toolbarbutton-icon,
+#nav-bar .toolbarbutton-text {
+  color: var(--gb-fg2) !important;
+  fill: var(--gb-fg2) !important;
+}
+#nav-bar toolbarbutton:hover:not([open]) > .toolbarbutton-icon {
+  background: var(--gb-bg1) !important;
+  color: var(--gb-fg) !important;
+  fill: var(--gb-fg) !important;
+}
+#nav-bar toolbarbutton[open] > .toolbarbutton-icon {
+  background: var(--gb-bg2) !important;
+}
+
+/* ── URL bar ───────────────────────────────────────────────────────── */
+#urlbar-background, #searchbar {
+  background: var(--gb-bg0) !important;
+  border: 1px solid var(--gb-bg2) !important;
+  border-radius: 6px !important;
+  color: var(--gb-fg) !important;
+}
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: var(--gb-gray2) !important;
+  background: var(--gb-bg1) !important;
+}
+#urlbar input {
+  color: var(--gb-fg) !important;
+}
+.urlbarView {
+  background: var(--gb-bg0) !important;
+  color: var(--gb-fg) !important;
+}
+.urlbarView-row:hover, .urlbarView-row[selected] {
+  background: var(--gb-bg2) !important;
+}
+.urlbarView-url {
+  color: var(--gb-aqua2) !important;
+}
+.urlbarView-title {
+  color: var(--gb-fg) !important;
+}
+
+/* ── Native tab bar: auto-hide while the Sidebery sidebar is open ──── */
+/* (reappears if you close the sidebar, so you're never stranded)      */
+#navigator-toolbox:has(~ #browser #sidebar-box:not([hidden])) #TabsToolbar {
+  visibility: collapse !important;
+}
+
+/* tab bar (when visible: sidebar closed) */
+#TabsToolbar, #TabsToolbar .tabbrowser-tabs {
+  background: var(--gb-bg0h) !important;
+}
+.tabbrowser-tab {
+  color: var(--gb-fg2) !important;
+}
+.tab-background {
+  background: var(--gb-bg1) !important;
+  border-radius: 6px !important;
+}
+.tabbrowser-tab[selected] .tab-background {
+  background: var(--gb-bg2) !important;
+  border-top: 2px solid var(--gb-red) !important;
+}
+.tabbrowser-tab:hover .tab-background {
+  background: var(--gb-bg2) !important;
+}
+.tab-icon-image { fill: var(--gb-fg2) !important; }
+.tabs-alltabs-button, .tabs-closebutton { color: var(--gb-gray) !important; }
+
+/* ── Sidebar (hosts Sidebery) ──────────────────────────────────────── */
+#sidebar-box {
+  background: var(--gb-bg0h) !important;
+  border-left: 1px solid var(--gb-bg2) !important;
+}
+#sidebar-header {
+  background: var(--gb-bg0h) !important;
+  color: var(--gb-fg) !important;
+  border-bottom: 1px solid var(--gb-bg1) !important;
+}
+#sidebar-switcher-target #sidebar-title {
+  color: var(--gb-fg2) !important;
+  font-weight: 600;
+}
+#sidebar-close, #sidebar-switcher-arrow {
+  fill: var(--gb-gray) !important;
+}
+/* native sidebar split (when using several native panels) */
+#sidebar-splitter { background: var(--gb-bg2) !important; }
+
+/* ── Popups / menus / dropdown panels ──────────────────────────────── */
+menupopup, panel {
+  --panel-background: var(--gb-bg0) !important;
+  --panel-color: var(--gb-fg) !important;
+  background: var(--gb-bg0) !important;
+  color: var(--gb-fg) !important;
+  border: 1px solid var(--gb-bg2) !important;
+}
+menuitem, menu {
+  color: var(--gb-fg) !important;
+}
+menuitem:hover:not([disabled=true]), menu:hover:not([disabled=true]) {
+  background: var(--gb-bg2) !important;
+  color: var(--gb-fg) !important;
+}
+menuitem[disabled=true] { color: var(--gb-gray2) !important; }
+menuseparator {
+  border-top: 1px solid var(--gb-bg2) !important;
+}
+
+/* ── Find bar ──────────────────────────────────────────────────────── */
+findbar {
+  background: var(--gb-bg0h) !important;
+  color: var(--gb-fg) !important;
+  border-top: 1px solid var(--gb-bg2) !important;
+}
+findbar .findbar-textbox {
+  background: var(--gb-bg0) !important;
+  border: 1px solid var(--gb-bg2) !important;
+  color: var(--gb-fg) !important;
+}
+
+/* ── Misc ──────────────────────────────────────────────────────────── */
+/* status link preview */
+#statuspanel-label {
+  background: var(--gb-bg0) !important;
+  color: var(--gb-fg2) !important;
+  border: 1px solid var(--gb-bg2) !important;
+}
+/* downloads/permissions anchor panels already covered by panel vars */
