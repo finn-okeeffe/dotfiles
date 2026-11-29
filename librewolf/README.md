@@ -14,8 +14,13 @@ Symlinked into the active profile by `install.sh`:
 
 Tabs + collapsible groups + bookmarks tree in one sidebar. Sidebery's stored
 config was seeded with a gruvbox-styled sidebar containing Tabs and Bookmarks
-panels. If it ever resets: Sidebery settings → Styles editor → paste
-`sidebery-gruvbox.css` into "Sidebar style". Keybinding: **Ctrl+E** opens the sidebar.
+panels, plus a cherry blossom band at the top (nav bar stretched over a 96px
+band; blossom fades into the dark above the tab list). If it ever resets:
+Sidebery settings → Styles editor → paste `sidebery-gruvbox.css` into
+"Sidebar style" (the blossom band is embedded as a data URI; regenerate with
+`magick backgrounds/cherry-blossom.png -crop 2400x1000+150+150 +repage
+-resize 500x192 img/cherry-blossom-band.webp` if the crop changes).
+Keybinding: **Ctrl+E** opens the sidebar.
 
 ## Theming workflow
 

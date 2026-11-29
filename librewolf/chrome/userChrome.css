@@ -85,7 +85,7 @@
   border-color: var(--gb-gray2) !important;
   background: var(--gb-bg1) !important;
 }
-#urlbar input {
+#urlbar html|input, #urlbar .urlbar-input {
   color: var(--gb-fg) !important;
 }
 .urlbarView {
@@ -133,6 +133,12 @@
 #sidebar-box {
   background: var(--gb-bg0h) !important;
   border-left: 1px solid var(--gb-bg2) !important;
+}
+/* native sidebar panel header ("Tabs" title + close button): hidden —
+   Ctrl+E toggles the sidebar, Sidebery has its own nav row */
+#sidebar-header,
+#sidebar-panel-header, html|sidebar-panel-header {
+  display: none !important;
 }
 #sidebar-header {
   background: var(--gb-bg0h) !important;
