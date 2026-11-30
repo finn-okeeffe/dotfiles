@@ -6,7 +6,7 @@ Symlinked into the active profile by `install.sh`:
   (new tab page), `img/` (sidebar band, and a symlink into the repo's `backgrounds/`)
 - `user.js` → `<profile>/user.js` — prefs: Sidebery sidebar on the right, bookmarks
   bar hidden, DRM on, built-in password manager off (Bitwarden only), stylesheet
-  loading + Browser Toolbox enabled
+  loading + Browser Toolbox enabled, previous session restored at startup
 - `sidebery-gruvbox.css` — the CSS pasted into Sidebery's *Settings → Styles editor*
   (Sidebery stores its own styles in extension storage; this file is the source copy)
 - `sync-sidebery.sh` / `sync-sidebery.py` — push `sidebery-gruvbox.css` from this repo

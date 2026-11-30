@@ -18,6 +18,9 @@ user_pref("devtools.chrome.enabled", true);
 user_pref("devtools.debugger.remote-enabled", true);
 user_pref("devtools.debugger.prompt-connection", true);
 
+// --- Session restore: reopen the previous windows and tabs at startup ---
+user_pref("browser.startup.page", 3);
+
 // --- Passwords: Bitwarden only; disable the built-in manager completely ---
 user_pref("signon.rememberSignons", false);
 user_pref("signon.autofillForms", false);
