@@ -80,3 +80,6 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
+
+# zoxide
+eval "$(zoxide init zsh --cmd cd)"

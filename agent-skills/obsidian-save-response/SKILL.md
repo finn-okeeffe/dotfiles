@@ -9,7 +9,7 @@ Create a polished note from the useful content of the response. Preserve meaning
 
 ## Vault access
 
-The vault's main copy is the `obsidian_vault` folder on Nextcloud (`nc.finnokeeffe.nz`). The Remotely Save plugin syncs it with the Obsidian vault on SCANBK24 (`~/obsidian-vault`). Use the first of these connections that the session offers:
+The vault's main copy is the `obsidian_vault` folder on Nextcloud (`nc.finnokeeffe.nz`). On SCANBK24, Obsidian opens the Nextcloud desktop client's copy at `C:/Users/FinnO'Keeffe/Nextcloud/obsidian_vault` (`~/obsidian-vault` in WSL). Use the first of these connections that the session offers:
 
 - **Nextcloud** (preferred; works in cloud sessions and while SCANBK24 is off): the Nextcloud MCP `nc_webdav_*` tools. In Claude Code these come from the `claude.ai Watson-Nextcloud` connector. Every vault path starts with `obsidian_vault/`. If the connector is listed but asks for sign-in, tell the user to run `/mcp` and wait for them.
 - **Local** (Codex on SCANBK24): the `obsidian` MCP server, which works on `~/obsidian-vault` directly.
@@ -20,7 +20,7 @@ When using Nextcloud:
 
 - There is no full-text search. Find notes by filename with `nc_webdav_find_by_name` (`%` is the wildcard, for example `%retention%`, with `scope` set to `obsidian_vault` or a subfolder), browse folders with `nc_webdav_list_directory`, and read notes with `nc_webdav_read_file`, which returns the frontmatter with the rest of the note and the file's etag.
 - `nc_webdav_write_file` without `if_match` only creates new files; it fails if the file already exists. To change a file, pass the etag from the latest read or write as `if_match`. If the write fails because the file changed, read it again and work from the new version.
-- Changes reach Obsidian on SCANBK24 at the next Remotely Save sync, and edits made on SCANBK24 since the last sync are not on Nextcloud yet.
+- Changes reach Obsidian on SCANBK24 when the Nextcloud desktop client next syncs, usually within a minute. Edits made on SCANBK24 while it is offline are not on Nextcloud yet.
 
 ## Required workflow
 

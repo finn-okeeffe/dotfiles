@@ -350,6 +350,8 @@ require("lazy").setup({
 			  vim.keymap.set("n", "<leader>dn", dap.step_over, { desc = "Debug: step over" })
 			  vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "Debug: step into" })
 			  vim.keymap.set("n", "<leader>do", dap.step_out, { desc = "Debug: step out" })
+			  vim.keymap.set("n", "<leader>dk", dap.up, { desc = "Debug: frame up (caller)" })
+			  vim.keymap.set("n", "<leader>dj", dap.down, { desc = "Debug: frame down (callee)" })
 			  vim.keymap.set("n", "<leader>dr", jump_to_repl, { desc = "Debug: jump to REPL" })
 			  vim.keymap.set("n", "<leader>de", jump_to_editor, { desc = "Debug: jump to editor" })
 			  vim.keymap.set("x", "<leader>de", execute_visual_selection, { desc = "Debug: execute selection" })
