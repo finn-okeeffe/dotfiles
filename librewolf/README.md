@@ -9,6 +9,28 @@ Symlinked into the active profile by `install.sh`:
   loading + Browser Toolbox enabled
 - `sidebery-gruvbox.css` — the CSS pasted into Sidebery's *Settings → Styles editor*
   (Sidebery stores its own styles in extension storage; this file is the source copy)
+- `sync-sidebery.sh` / `sync-sidebery.py` — push `sidebery-gruvbox.css` from this repo
+  into the running browser (see below)
+
+## Syncing the Sidebery styles
+
+Sidebery keeps its styles in `browser.storage.local` **inside the extension
+sandbox**, not in the profile's `chrome/` directory. Editing
+`sidebery-gruvbox.css` therefore does nothing on its own — it has to be
+pushed into the browser, which is what `sync-sidebery.sh` is for:
+
+```sh
+./sync-sidebery.sh            # restart with marionette, push, restart clean
+./sync-sidebery.sh --shot sidebar.png
+```
+
+It restarts LibreWolf with `--marionette`, writes the stylesheet into both
+possible storage backends (JSON file *and* IndexedDB — which one is active
+depends on the build), reloads the sidebar, prints whether the stored bytes
+match the repo file, and finally restarts LibreWolf without automation.
+
+If you ever edit the styles by hand instead: Sidebery settings → Styles
+editor → *Sidebar style* → paste the file.
 
 ## Sidebery
 
