@@ -31,9 +31,7 @@ Optional caller parameters:
 
 ## Anti-batching guard
 
-If the prompt includes batch instructions (for example, "process all remaining issues", "generate one decision file per uid", or "run step 6"), treat that as invalid for this skill.
-
-You must still produce exactly one decision for exactly one issue:
+Each invocation decides one issue. If the caller passes several issues or asks for all remaining issues to be processed in one go, still produce exactly one decision for exactly one issue:
 
 - Prefer the explicit ISSUE object.
 - If ISSUE is accidentally provided as a list, use only the first element.

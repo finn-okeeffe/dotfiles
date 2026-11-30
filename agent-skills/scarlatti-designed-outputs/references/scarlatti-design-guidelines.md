@@ -59,7 +59,7 @@ The public site’s expression is particularly useful for digital work: short, p
 | Secondary | Sand | `#CCB99F` | Infographic/chart series and muted fill |
 | Secondary | Light peach | `#F8DDC4` | Light fill and warm supporting panel |
 | Secondary | Mustard | `#E7B953` | Infographic/chart series; use sparingly |
-| Secondary | Taupe grey | `#726C60` | Table header and muted neutral |
+| Secondary | Taupe grey | `#726C60` | Muted neutral |
 | Special positive | Green | `#79A83D` | Good/positive status or Green portfolio only |
 | Special negative | Red-orange | `#E4573F` | Bad/negative status only |
 
@@ -70,7 +70,7 @@ The public site’s expression is particularly useful for digital work: short, p
 3. Start charts with orange, teal and charcoal; then add the secondary colours in a logical, stable order. For five or more distinguishable categories, expand with deep blue, blue teal, sand, mustard and/or light tones as needed.
 4. Use tints (approximately 25%, 50%, 75% or 90%) of an approved colour to create hierarchy before introducing an unrelated colour.
 5. Limit most layouts to two or three prominent shape/fill colours. A chart can need more, but its meaning must remain clear.
-6. Use `#726C60` for the first/header row of standard tables. Keep table bodies white or unfilled unless a restrained fill adds meaning.
+6. Use teal (`#1B998B`) with bold white text for the header row of standard tables, and pale teal banding for body rows.
 
 ### Contrast and accessibility
 
@@ -116,7 +116,7 @@ Start from the current Word template and use its named styles. Do not recreate s
 | Heading 4 | Calibri Light, bold, black, 12 pt |
 | Heading 5 | Calibri Light, 11 pt, italic |
 | Bullets/numbers | Calibri Light, 11 pt black body with orange bullet/number |
-| Caption | Calibri Light, 11 pt, centred, italic |
+| Caption | Bold black, left aligned |
 | Footnote | Calibri Light, 9 pt |
 | Table body | Calibri Light, 11 pt, black |
 | Cover/section display | Use the existing current-template styles (including Roboto display styles) rather than manual substitutions |
@@ -149,7 +149,7 @@ In both modes, use sentence case; align body text left and commonly vertically c
 - Use section breaks/pages deliberately: a clear display heading, restrained cover treatment and a readable contents page.
 - Use orange rules/bottom borders from the template to separate levels rather than inventing extra dividers.
 - Keep paragraphs short and lists purposeful. Long, dense prose should become subheadings, a table, a process, an evidence callout or an appendix where appropriate.
-- Keep figure/table titles and notes with their object. Captions are centred and italic; provide a source where required.
+- Keep figure/table titles and notes with their object. Captions are bold black and left aligned; provide a source where required.
 
 ### Slides
 
@@ -173,8 +173,8 @@ In both modes, use sentence case; align body text left and commonly vertically c
 ### Tables
 
 - Keep tables centred when they are the main element on a page/slide.
-- Use a taupe-grey (`#726C60`) main heading row with bold black or white text as the template supports. Use only a small number of supporting coloured subheadings.
-- Keep body cells white/no fill in most cases. Use Calibri Light black text; left-align prose and align numeric values consistently (usually right-aligned).
+- Use a teal (`#1B998B`) main heading row with bold white text (`White-Tabletitle`); use bold black text (`Black-Tabletitle`) only on a light header fill. Use only a small number of supporting coloured subheadings.
+- Use pale teal banding for body rows when matching the template. Use Calibri Light black text; left-align prose and align numeric values consistently (usually right-aligned).
 - Reduce columns, abbreviate labels sensibly, wrap text cleanly and move caveats to a note. A table that needs tiny text should be split, summarised or placed in an appendix.
 
 ### Icons, processes and infographics

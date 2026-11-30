@@ -9,9 +9,9 @@ description: Run a stateful, one-by-one copyedit resolution workflow from copyed
 
 Process kept copyedit issues in order, ask for a decision on each issue, and execute the chosen action immediately. Track progress in a state file so the workflow can resume after interruptions and can safely support "revert previous change, then return to current item".
 
-## Non-Negotiable Requirements
+## Requirements
 
-Follow these rules exactly:
+These rules keep the session resumable and every change reversible:
 
 - Work item-by-item through the feedback file in order.
 - Immediately before asking for a decision on an item, print:
@@ -52,8 +52,10 @@ Use this priority:
 
 Run:
 
+SKILL_DIR means the directory that contains this SKILL.md file.
+
 ```bash
-python3 scripts/extract_kept_issues.py --input <feedback-file> --output /tmp/copyedit_kept_issues.json
+uv run --no-project python SKILL_DIR/scripts/extract_kept_issues.py --input <feedback-file> --output /tmp/copyedit_kept_issues.json
 ```
 
 If no kept issues are found, stop and report that there is nothing to process.
@@ -101,8 +103,8 @@ Moderate/substantial rewrite heuristic:
 
 ### 5) Ask decision for current item
 
-Preferred: call `request_user_input` for every item if the tool is available in the current collaboration mode.
-Fallback: ask directly in chat with numbered options when `request_user_input` is unavailable.
+Ask with the AskUserQuestion tool for every item (it takes up to four options, which covers the list below).
+If that tool is unavailable, ask in chat with numbered options.
 
 Decision options (always include all that apply):
 1. Apply proposed edit now.

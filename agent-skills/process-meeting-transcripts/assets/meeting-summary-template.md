@@ -5,7 +5,7 @@
 - **Purpose**: Unknown
 - **Source transcripts**: Unknown
 
-## Participants (MUST NOT BE EMPTY)
+## Participants
 | Name | Background/role (1 sentence) | Source (timestamp/quote or “inferred from speaker labels”) |
 |---|---|---|
 | Unknown | Unknown | Unknown |
@@ -13,7 +13,7 @@
 ## Summary
 - Unknown
 
-## Actions (MUST BE A MARKDOWN TABLE; NEVER BULLETS)
+## Actions
 | Priority | Action | Owner | Deadline | Description | Reasoning | Notes | Evidence (timestamp/quote) |
 |---|---|---|---|---|---|---|---|
 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown |

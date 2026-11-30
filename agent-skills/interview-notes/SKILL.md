@@ -60,7 +60,7 @@ When the spreadsheet is missing, ask for it unless the user explicitly asks for 
 
 When editing a spreadsheet file:
 
-- Work directly in the provided workbook and export an updated `.xlsx` unless the user requests another format.
+- Write to a copy of the provided workbook, saved outside SharePoint, and export it as `.xlsx` unless the user requests another format. Edit the original workbook only when the user asks for that.
 - Preserve the template's layout and formatting.
 - Populate only the intended notes areas. Avoid overwriting instructions, formulas, headers, metadata, or existing notes unless the user explicitly asks.
 - If multiple sheets or participants are present, identify the correct participant sheet/row from filenames, transcript metadata, sheet labels, or user instructions. If still unclear, make the most reasonable choice and mention it.

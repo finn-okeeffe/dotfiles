@@ -13,7 +13,7 @@ metadata:
 
 Create a high-quality `.docx` document **via Markdown as the source of truth**.
 
-You MUST:
+The workflow:
 - Produce a **descriptive base name** for outputs (not generic like `report`). If the user didn’t provide one, ask for it. If the user truly doesn’t care, infer one from topic + date and state it before writing files.
 - First create `<base>.md` with the full content.
 - Convert Mermaid diagrams to images via Kroki at `http://kroki:8000` and embed them in the Markdown.
@@ -40,8 +40,8 @@ Before writing files, ensure you know:
 ### 1) Choose a descriptive `<base>` name (required)
 
 Rules:
-- `<base>` MUST be specific and descriptive (topic + optional date).
-- Output files MUST be named exactly:
+- `<base>` is specific and descriptive (topic + optional date).
+- Name the output files:
   - `<base>.md`
   - `<base>.rendered.md` (after Mermaid replacement)
   - `<base>.docx`
@@ -82,8 +82,7 @@ graph TD
 
 Use the bundled script (recommended):
 
-- From the repository root:
-  - `uv run agent-skills/make-docx-file/scripts/render_mermaid.py "<base>.md" --output "<base>.rendered.md" --kroki-url "http://kroki:8000" --out-dir "generated/diagrams"`
+- `uv run ~/.claude/skills/make-docx-file/scripts/render_mermaid.py "<base>.md" --output "<base>.rendered.md" --kroki-url "http://kroki:8000" --out-dir "generated/diagrams"`
 
 If there are no Mermaid blocks, you can set `<base>.rendered.md` to be identical to `<base>.md`.
 
@@ -113,6 +112,4 @@ After conversion:
 
 ## Output requirement
 
-You MUST:
-- Create the files (don’t just describe them).
-- In your final response, report the filenames created: `<base>.md`, `<base>.rendered.md`, `<base>.docx`.
+In your final response, report the filenames created: `<base>.md`, `<base>.rendered.md`, `<base>.docx`.

@@ -16,7 +16,7 @@
 Treat the following sources in descending order of precedence:
 
 1. The user's brief, current project material, and client-controlled template or brand rules.
-2. The current Scarlatti template and `$scarlatti-designed-outputs` guidance.
+2. The current Scarlatti template and the `scarlatti-designed-outputs` skill's guidance.
 3. This PowerPoint-specific reference.
 
 The bundled asset is an unchanged copy of *Scarlatti PowerPoint presentation-only with inspiration and master slides wide-screen July 2025_v1_1 (KG).potx* from the internal SharePoint template library.
@@ -109,7 +109,7 @@ Use native Office charts with small embedded workbooks. Start chart colours with
 
 Use Calibri Light labels, direct labels where practical, meaningful units and periods, and appropriate number precision. Remove 3D effects, gradients, heavy gridlines, default borders, redundant legends, and unexplained precision. Do not rely on orange to mean positive or negative.
 
-For tables, use a restrained taupe-grey header where the template supports it, white body cells, Calibri Light text, left-aligned prose, and consistently aligned numbers. Split a table rather than making it illegible.
+For tables, use a teal header row with bold white text, pale teal body banding, Calibri Light text, left-aligned prose, and consistently aligned numbers. Split a table rather than making it illegible.
 
 Use one icon family per deck. Build diagrams from simple native shapes, arrows, and direct labels that show sequence, ownership, evidence, or decisions explicitly.
 

@@ -1,6 +1,6 @@
 ---
 name: powerbi-live-model
-description: Connect to a running Power BI Desktop tabular model, discover its local Analysis Services endpoint, run DAX/DMV queries, export measure/column metadata, inspect measure dependencies, and map measures or fields to visuals in a PBIX report layout. Use when Codex needs to QA, debug, document, or review an already-open Power BI Desktop report/model, including measure formatting, rendered DAX outputs, relationships between measures, and how fields appear on report pages.
+description: Connect to a running Power BI Desktop tabular model, discover its local Analysis Services endpoint, run DAX/DMV queries, export measure/column metadata, inspect measure dependencies, and map measures or fields to visuals in a PBIX report layout. Use when asked to QA, debug, document, or review an already-open Power BI Desktop report/model, including measure formatting, rendered DAX outputs, relationships between measures, and how fields appear on report pages.
 ---
 
 # Power BI Live Model
@@ -11,11 +11,13 @@ Use this skill to work with an open Power BI Desktop report through its local An
 
 ## Workflow
 
+The commands below assume the skill folder (`~/.claude/skills/powerbi-live-model`) as the working directory. From WSL, pass each script and output path through `wslpath -w` instead of using `.\scripts\...`.
+
 1. Discover the open Desktop instance:
    ```powershell
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\discover_powerbi_desktop.ps1
    ```
-   Use the returned `Port`, `Catalog`, and `PBIXPath`. Reading the port file under Power BI's AppData workspace may require filesystem approval.
+   Use the returned `Port`, `Catalog`, and `PBIXPath`. Reading the port file under Power BI's AppData workspace may need a permission prompt.
 
 2. Run targeted DAX or DMV queries:
    ```powershell

@@ -1,6 +1,6 @@
 ---
 name: create-scarlatti-powerpoints
-description: Create or update editable Scarlatti-branded PowerPoint presentations (.pptx) from the current widescreen template. Use when Codex needs to develop a presentation narrative, plan a deck, create or revise Scarlatti slides, preserve an existing deck's masters and user edits, add native Office charts with embedded workbooks, or visually quality-assure a PowerPoint deliverable.
+description: Create or update editable Scarlatti-branded PowerPoint presentations (.pptx) from the current widescreen template. Use when asked to develop a presentation narrative, plan a deck, create or revise Scarlatti slides, preserve an existing deck's masters and user edits, add native Office charts with embedded workbooks, or visually quality-assure a PowerPoint deliverable.
 ---
 
 # Create Scarlatti PowerPoints
@@ -9,7 +9,7 @@ Create clear, spacious, evidence-led presentations that remain fully editable in
 
 ## Read before editing
 
-Read [references/powerpoint-design.md](references/powerpoint-design.md) before planning or editing slides. Use `$scarlatti-designed-outputs` as the broader brand source when it is available; treat the bundled reference as the PowerPoint-specific operating guide.
+Read [references/powerpoint-design.md](references/powerpoint-design.md) before planning or editing slides. Use the `scarlatti-designed-outputs` skill as the broader brand source when it is available; treat the bundled reference as the PowerPoint-specific operating guide.
 
 Read [references/native-chart-spec.md](references/native-chart-spec.md) before adding or replacing a chart.
 

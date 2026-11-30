@@ -332,8 +332,8 @@ table {
 caption {
   caption-side: top;
   padding-bottom: 0.6rem;
-  color: var(--charcoal);
-  font-style: italic;
+  color: #000000;
+  font-weight: 700;
   text-align: left;
 }
 
@@ -345,7 +345,7 @@ th, td {
 }
 
 thead th {
-  background: var(--taupe);
+  background: var(--teal);
   color: #FFFFFF;
   font-weight: 700;
   vertical-align: bottom;
@@ -353,8 +353,11 @@ thead th {
 
 tbody th { font-weight: 700; }
 
+tbody tr:nth-child(even) td,
+tbody tr:nth-child(even) th { background: #E6F3F2; }
+
 tfoot td, tfoot th {
-  border-top: 2px solid var(--taupe);
+  border-top: 2px solid var(--teal);
   border-bottom: 0;
   font-weight: 700;
 }
@@ -376,10 +379,10 @@ figure img {
 
 figcaption {
   margin: 0.75rem 0;
-  color: var(--charcoal);
+  color: #000000;
   font-size: 1rem;
-  font-style: italic;
-  text-align: center;
+  font-weight: 700;
+  text-align: left;
 }
 
 .fig-num {

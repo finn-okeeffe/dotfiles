@@ -5,8 +5,8 @@
     "copyFormatting": "none",
     "copyOnSelect": false,
     "defaultProfile": "{5213ce3a-b528-51b0-ab86-e588614df534}",
-    "firstWindowPreference": "persistedWindowLayout",
-    "keybindings": 
+    "firstWindowPreference": "persistedLayoutAndContent",
+    "keybindings":
     [
         {
             "id": "Terminal.FindText",
@@ -17,7 +17,7 @@
             "keys": "alt+shift+d"
         }
     ],
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "icon": null,
@@ -31,13 +31,17 @@
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
-            "colorScheme": "Gruvbox"
+            "colorScheme": "Gruvbox",
+            "font":
+            {
+                "face": "Mononoki Nerd Font Mono"
+            }
         },
-        "list": 
+        "list":
         [
             {
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
@@ -66,10 +70,6 @@
             {
                 "commandline": "wsl.exe -d FedoraLinux-42",
                 "cursorShape": "filledBox",
-                "font": 
-                {
-                    "face": "FiraCode Nerd Font Mono"
-                },
                 "guid": "{5213ce3a-b528-51b0-ab86-e588614df534}",
                 "hidden": false,
                 "name": "FedoraLinux-42",
@@ -85,7 +85,7 @@
         ]
     },
     "rendering.graphicsAPI": "direct3d11",
-    "schemes": 
+    "schemes":
     [
         {
             "background": "#282828",

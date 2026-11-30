@@ -9,7 +9,7 @@ Create the requested tasks, then show the user what was saved. Do not add an age
 
 ## Create tasks
 
-- Discover the available Asana tools and read their current arguments. Use the direct creation tool (`asana_create_tasks` in the current connector); use a preview tool only when the user asks for a preview or confirmation before creation.
+- Discover the available Asana tools and read their current arguments. Use the connector's direct task-creation tool (`create_tasks` in Claude Code); use a preview tool only when the user asks for a preview or confirmation before creation.
 - Use the request and conversation to determine the task title, description, project, section, assignee, dates, and any other requested fields. Look up referenced Asana objects when their IDs or details are missing. Ask only when necessary information remains unclear after lookup; do not invent assignments or deadlines.
 - Write a clear, actionable title and enough description to carry out the requested work. Preserve supplied requirements and links. Leave unspecified optional fields unset; a project or assignee required by the connector is not permission to choose an arbitrary one.
 - Create only the requested tasks and subtasks. Use the returned parent ID when adding children to a new task; read an existing parent when needed to establish its identity and context.

@@ -7,14 +7,12 @@ description: Update an existing professional Word report (.docx) as a new versio
 
 Update the supplied report surgically. Treat the original DOCX and source data files as read-only.
 
-## Required companion skill
-
-Use the installed `documents` skill for its DOCX render-and-verify requirements. This skill adds Scarlatti-specific workflow, deterministic versioning, and reusable package tools.
+The scripts below are in this skill's `scripts/` folder (`SKILL_DIR/scripts`, where SKILL_DIR is the directory containing this file). They declare their own dependencies, so run them with `uv run`.
 
 ## Non-negotiable rules
 
 1. Create the next version before making any edit:
-   `uv run python scripts/version_docx.py <input.docx>`.
+   `uv run SKILL_DIR/scripts/version_docx.py <input.docx>`.
 2. Never overwrite the source DOCX. Refuse an output path that resolves to the input or already exists.
 3. Never save source workbooks. Open Excel models read-only and close without saving.
 4. Preserve existing prose, styles, geometry, section structure, headers, footers, numbering, fields, relationships, and chart styling unless the user explicitly requests otherwise.
@@ -34,8 +32,8 @@ Use the installed `documents` skill for its DOCX render-and-verify requirements.
 
 Run:
 
-```powershell
-uv run python scripts/docx_inventory.py "report v2.docx" --output inventory.json
+```bash
+uv run SKILL_DIR/scripts/docx_inventory.py "report v2.docx" --output inventory.json
 ```
 
 Map paragraphs, tables, charts, embedded workbooks, images, fields, and captions. Use the inventory to distinguish live Word charts from static images.
@@ -63,9 +61,9 @@ Read [references/workflow.md](references/workflow.md) for chart-cache and packag
 
 Run:
 
-```powershell
-uv run python scripts/docx_diff.py "report v2.docx" "report v3.docx"
-uv run python scripts/docx_inventory.py "report v3.docx" --validate
+```bash
+uv run SKILL_DIR/scripts/docx_diff.py "report v2.docx" "report v3.docx"
+uv run SKILL_DIR/scripts/docx_inventory.py "report v3.docx" --validate
 ```
 
 - Confirm only intended OOXML parts changed.
@@ -75,11 +73,11 @@ uv run python scripts/docx_inventory.py "report v3.docx" --validate
 
 ### 6. Render and inspect every page
 
-Prefer the `documents` skill renderer. On Windows where LibreOffice is unavailable, use:
+Render with Word through `pwsh.exe` from WSL, converting each path with `wslpath -w`:
 
-```powershell
-powershell -File scripts/render_docx_word.ps1 -InputDocx "report v3.docx" -OutputPdf "qa/report-v3.pdf"
-uv run python scripts/render_pdf.py "qa/report-v3.pdf" --output-dir "qa/pages" --contact-sheet
+```bash
+pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w SKILL_DIR/scripts/render_docx_word.ps1)" -InputDocx "$(wslpath -w "report v3.docx")" -OutputPdf "$(wslpath -w qa/report-v3.pdf)"
+uv run SKILL_DIR/scripts/render_pdf.py "qa/report-v3.pdf" --output-dir "qa/pages" --contact-sheet
 ```
 
 Inspect all page PNGs at full size, plus the contact sheet. Check pagination, clipping, overlaps, fields, tables, charts, fonts, headers, footers, and page numbers.

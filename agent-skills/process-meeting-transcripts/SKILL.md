@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Given one or more meeting transcript `.txt` files in the **current directory**, create **one** high-quality markdown meeting summary that is **format-stable** (minimal drift) and **grounded** in the transcript(s).
 
-You MUST:
+The summary must:
 - Write the final markdown to a **new `.md` file in the current directory**.
 - Follow the **exact output template** in this skill (headings + tables), located at `assets/meeting-summary-template.md`.
 - Produce a **non-empty Participants table** (infer participants from speaker labels/introductions when not explicitly listed).
@@ -46,7 +46,7 @@ From each transcript header, extract:
 - Organizer/recorder (if present via “started transcription”)
 - Purpose (infer from early agenda/context; if unknown, write `Unknown` and explain in Transcript review)
 
-### 4) Build Participants (MUST NOT BE EMPTY)
+### 4) Build Participants (never empty: readers use it to see who committed to what)
 Because many transcripts do **not** include an explicit attendee list, infer participants using:
 - **Speaker labels**: collect all unique names that appear in the `Name   timestamp` pattern.
 - **Introductions**: for each participant, capture a 1-sentence background/role if they state it (e.g., “I’m X from Y…”). If not stated, set background/role to `Unknown`.
@@ -62,7 +62,7 @@ Rules:
 - Prefer claims that can be supported by the transcript; use timestamps for particularly important points.
 - If multiple meetings, group bullets by meeting (or add meeting tags to bullets).
 
-### 6) Extract Actions (MUST BE A MARKDOWN TABLE; NEVER BULLETS)
+### 6) Extract Actions (always a table, so each action keeps its owner, deadline and evidence columns)
 Identify actions by scanning for:
 - Explicit commitments: “I will…”, “I’ll…”, “we will…”, “we’ll…”
 - Requests: “could you…”, “please…”
@@ -80,7 +80,7 @@ For each action, include:
 - Evidence (timestamp + short quote)
 
 Rules:
-- The Actions section MUST always be a markdown table with a header row and separator row.
+- The Actions section is always a markdown table with a header row and separator row.
 - If you find **zero** actions, include a single row with `No actions identified` and explain why in Transcript review.
 
 ### 7) Transcript review (required)
@@ -101,7 +101,7 @@ File creation rules:
 - Populate it with the full markdown output (exact template shape).
 - In your final response, include the saved filename and also paste the same markdown content (so the user can see it immediately).
 
-### 9) Meeting summary template (MUST use)
+### 9) Meeting summary template
 Use the bundled template at `assets/meeting-summary-template.md`.
 
 Rules:
@@ -109,7 +109,7 @@ Rules:
 - Replace `Unknown` with extracted details when available.
 - Do not delete sections. Do not convert tables to bullet points.
 
-### 10) Preflight checklist (MUST pass before finalizing)
+### 10) Check before finishing
 - Participants section exists and the table has at least 1 data row.
 - Actions section exists and is a markdown table (contains `|` header + separator row).
 - No actions are expressed as bullet points.

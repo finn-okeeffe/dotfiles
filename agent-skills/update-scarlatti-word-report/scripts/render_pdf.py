@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pypdfium2", "pillow"]
+# ///
 import argparse
 import math
 import sys

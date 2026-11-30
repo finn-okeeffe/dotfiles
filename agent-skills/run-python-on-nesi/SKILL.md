@@ -121,7 +121,7 @@ Nothing on NeSI changes in this step.
 uv run --no-project python scripts/nesi_cost.py estimate --cores 16 --mem-gb 64 --hours 4 --limit-hours 8 [--tasks 7]
 ```
 
-The script prints core-hours, RSUs, and dollars for the expected run time and for every task hitting its time limit. It uses the method worked out in the 10 November 2026 GFCF thread:
+The script prints core-hours, RSUs, and dollars for the expected run time and for every task hitting its time limit. It computes:
 
 - RSUs at NeSI's allocation rates, for cores and memory;
 - dollars as physical core-hours × $0.09, NeSI's commercial price, CPU only, excluding GST. Always use the commercial price.

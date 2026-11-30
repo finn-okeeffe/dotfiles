@@ -13,7 +13,7 @@ In this WSL setup, expect to be running under zsh inside Zellij. Use Zellij's CL
 2. Use `zellij --session "$session_name" action list-tabs --json` and `zellij --session "$session_name" action list-panes --json` to identify the tab and pane. In pane JSON, combine numeric `id` with `is_plugin` to form the pane ID. `list-clients` can show where connected users are focused. If `ZELLIJ_PANE_ID` is available, it identifies the current terminal pane, but do not assume that the focused pane is the one the agent should control.
 3. Use stable tab IDs and pane IDs such as `terminal_3` or `plugin_2`. Inspect a pane's title, command, working directory, and state before sending input. Recheck if the user or another process may have changed the session. Put the global `--session` flag **before** `action`, `run`, or `subscribe`.
 
-In Codex's restricted shell, Zellij actions may say `There is no active session!` even when `list-sessions` marks the session as current. A read-only retry outside the sandbox can distinguish this access restriction from an exited session. Do not create or resurrect a session merely to work around that message.
+In a sandboxed shell, Zellij actions may say `There is no active session!` even when `list-sessions` marks the session as current. A read-only retry outside the sandbox can distinguish this access restriction from an exited session. Do not create or resurrect a session merely to work around that message.
 
 ## Read and act
 

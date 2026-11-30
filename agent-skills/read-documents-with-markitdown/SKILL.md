@@ -48,20 +48,14 @@ Rules:
 
 For `.xlsx` / `.xlsm`, treat `markitdown` output as **VALUES/DATA ONLY** (what you see in cells). You SHOULD NOT assume it extracts formulas, named ranges, or workbook logic. (`.xlsm` macros/VBA are not part of the extracted data.)
 
-If you need formulas or workbook structure, use other tools (example: Python `openpyxl`):
+If you need formulas or workbook structure, use Python `openpyxl` through uv:
 - **Formulas**: load with `data_only=False`
 - **Computed values**: load with `data_only=True`
 
 Minimal `openpyxl` pattern:
-- `python -c 'import openpyxl as x; wb=x.load_workbook(\"file.xlsm\", data_only=False); ws=wb.active; print(ws[\"A1\"].value)'`
+- `uv run --no-project --with openpyxl python -c 'import openpyxl as x; wb=x.load_workbook("file.xlsm", data_only=False); ws=wb.active; print(ws["A1"].value)'`
 
 ### 4) If conversion fails
 
-If `markitdown` errors due to missing optional dependencies, keep the error message and suggest installing the needed extras (depending on file type), e.g.:
-- `pip install 'markitdown[pdf]'`
-- `pip install 'markitdown[docx]'`
-- `pip install 'markitdown[pptx]'`
-- `pip install 'markitdown[xlsx]'`
-Or all at once:
-- `pip install 'markitdown[all]'`
+If `markitdown` fails because an optional dependency is missing, report the error and ask the user before installing anything. `markitdown` is a uv tool, so the fix is `uv tool install --force 'markitdown[all]'` (or the specific extra), not `pip`.
 

@@ -56,13 +56,7 @@ Inspect the current repository and produce an advisory proposal for exactly one 
 
 ## Inspection Expectations
 
-- Treat the task as incomplete until modified tracked files have been considered.
-- Treat the task as incomplete until untracked files have been considered.
-- Treat the task as incomplete until existing ignore rules have been considered.
-- Treat the task as incomplete until plausible delete candidates have been considered.
-- Use more than `git status` when more inspection would materially improve correctness.
-- Follow another inspection path when the first pass is inconclusive.
-- Do not skip delete or ignore inspection just because the repository already appears commit-ready.
+Do not skip delete or ignore inspection just because the repository already appears commit-ready: those tiers outrank the commit proposal.
 
 ## Decision Principles
 
@@ -125,7 +119,7 @@ Use flat bullet lists only.
 - If some changed paths should be excluded from that commit, mention them only in `Notes`.
 - Do not include empty sections or placeholder bullets for suppressed tiers.
 - If no coherent incremental commit exists and neither higher-priority tier applies, say so briefly in `Proposal`.
-- Before responding, perform a self-check: `Proposal` contains exactly one bullet total. If the chosen tier is `single incremental commit`, that bullet is the one commit recommendation.
+- Before responding, check that `Proposal` holds recommendations from one tier only and, if that tier is `single incremental commit`, exactly one bullet.
 - Keep the final answer concise, dense, calm, and specific.
 
 ## Examples

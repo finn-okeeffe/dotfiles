@@ -12,7 +12,7 @@ Create a polished note from the useful content of the response. Preserve meaning
 The vault's main copy is the `obsidian_vault` folder on Nextcloud (`nc.finnokeeffe.nz`). On SCANBK24, Obsidian opens the Nextcloud desktop client's copy at `C:/Users/FinnO'Keeffe/Nextcloud/obsidian_vault` (`~/obsidian-vault` in WSL). Use the first of these connections that the session offers:
 
 - **Nextcloud** (preferred; works in cloud sessions and while SCANBK24 is off): the Nextcloud MCP `nc_webdav_*` tools. In Claude Code these come from the `claude.ai Watson-Nextcloud` connector. Every vault path starts with `obsidian_vault/`. If the connector is listed but asks for sign-in, tell the user to run `/mcp` and wait for them.
-- **Local** (Codex on SCANBK24): the `obsidian` MCP server, which works on `~/obsidian-vault` directly.
+- **Local** (on SCANBK24, when the Nextcloud tools are unavailable): the `obsidian` MCP server, which works on `~/obsidian-vault` directly.
 
 If neither is available, stop and tell the user that a vault connection is required. Do not read or write vault files with shell or file-editing tools, including the Nextcloud desktop client's copy under `C:/Users/FinnO'Keeffe/Nextcloud`. The bundled image scripts in step 6 are the only exception.
 
@@ -41,7 +41,7 @@ When using Nextcloud:
    - Embed or link each attachment using the vault's established syntax and add useful alt text or a caption.
 7. Create the note inside the vault's `Scarlatti` folder. On Nextcloud, use `nc_webdav_write_file` at `obsidian_vault/Scarlatti/...` without `if_match`; locally, use the Obsidian MCP.
 8. Read the created note back and verify its path, frontmatter, links, embeds, and substantive content. Correct any problem through the same connection; on Nextcloud, pass the etag returned by the previous write or read as `if_match`.
-9. Report the final vault-relative note path and the attachment paths. On Nextcloud, include the file link from `nc_webdav_read_file` and say the note will appear in Obsidian on SCANBK24 after the next Remotely Save sync.
+9. Report the final vault-relative note path and the attachment paths. On Nextcloud, include the file link from `nc_webdav_read_file` and say the note will appear in Obsidian on SCANBK24 when the Nextcloud desktop client next syncs.
 
 ## Note structure
 
@@ -64,32 +64,11 @@ created: YYYY-MM-DD
 
 Use the user's local date and time for `generated` and local date for `created`. Record AI provenance with the established `ai-generated` tag. Keep a newer relevant equivalent provenance or date property instead of introducing a duplicate. Add a small set of specific, lowercase tags derived from the content and existing taxonomy; hierarchical tags are common in this vault. Do not add `#` inside YAML tag values. Add other properties only when supported by the content or established vault schema, such as `title`, `note type`, `status`, `source_files`, or `Attendees`; match the spelling used by the closest relevant note rather than normalizing it.
 
-Organize the body with clear headings appropriate to the material. Include source URLs and citations from the response. Clearly separate facts from recommendations or uncertain inferences. Do not claim the underlying content is human-authored: `ai_generated` records that AI created or substantially transformed the note.
+Organize the body with clear headings appropriate to the material. Include source URLs and citations from the response. Clearly separate facts from recommendations or uncertain inferences. Do not claim the underlying content is human-authored: the `ai-generated` tag records that AI created or substantially transformed the note.
 
-## Mathematics
-Use dollar signs when typesetting mathematics.
+## Mathematics and code
 
-For example, typeset inline mathematics like $\alpha$.
-
-For example, typeset display mathematics like
-$$
-E = mc^2
-$$
-
-## Code
-When typesetting code, use backticks.
-
-For example, when citing a function intext you would use `some_function()`. This inline style should also be used for filepaths.
-
-When displaying a block of code, you would use a triple backtick block, with the language included for syntax highlighting. For example:
-
-```python
-def main():
-    print("Hello world")
-
-if __name__ == "__main__":
-    main()
-```
+Typeset mathematics with `$...$` inline and `$$...$$` for display. Put function names and file paths in inline code, and give fenced code blocks a language for syntax highlighting.
 
 
 ## Safety rules

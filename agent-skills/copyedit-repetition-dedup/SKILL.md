@@ -113,14 +113,14 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
 5. Assign uids and normalise fields:
 
    Run:
-   - python3 SKILL_DIR/scripts/merge_issues.py \
+   - uv run --no-project python SKILL_DIR/scripts/merge_issues.py \
        --out WORK_DIR/issues_merged.json \
        WORK_DIR/issues_raw.json
 
 6. False-positive and nitpick filtering (always on):
 
    - Load WORK_DIR/issues_merged.json.
-   - For each issue, run $copyedit-fp-filter on exactly that one issue (no extra issues).
+   - For each issue, use the copyedit-fp-filter skill on exactly that one issue (no extra issues): one subagent per issue where subagents are available, otherwise one invocation per issue in this session.
    - Write one decision JSON file per issue to:
      WORK_DIR/decisions/<uid>.json
 
@@ -129,7 +129,7 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
 7. Apply decisions:
 
    Run:
-   - python3 SKILL_DIR/scripts/apply_fp_decisions.py \
+   - uv run --no-project python SKILL_DIR/scripts/apply_fp_decisions.py \
        --issues WORK_DIR/issues_merged.json \
        --decisions_dir WORK_DIR/decisions \
        --out WORK_DIR/issues_filtered.json
@@ -143,7 +143,7 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
    - If OUTPUT_PATH was not provided, set it to:
      PROJECT_ROOT/copyedit_repetition_dedup_feedback.md
    - Run:
-     python3 SKILL_DIR/scripts/render_report.py \
+     uv run --no-project python SKILL_DIR/scripts/render_report.py \
        --issues WORK_DIR/issues_filtered.json \
        --out OUTPUT_PATH
 

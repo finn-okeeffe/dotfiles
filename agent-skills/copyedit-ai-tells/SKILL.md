@@ -1,6 +1,6 @@
 ---
 name: copyedit-ai-tells
-description: Flag formulaic AI-tell patterns in writing, with evidence and minimal revision advice. Use when Codex is asked to review prose for AI-sounding tells, generic LLM style, over-polished but empty writing, template-generated headings, or the specific AI-tell categories in this skill. Writes a markdown report by default to copyedit_ai_tells_feedback.md.
+description: Flag formulaic AI-tell patterns in writing, with evidence and minimal revision advice. Use when asked to review prose for AI-sounding tells, generic LLM style, over-polished but empty writing, template-generated headings, or the specific AI-tell categories in this skill. Writes a markdown report by default to copyedit_ai_tells_feedback.md.
 ---
 
 # Copyedit AI Tells

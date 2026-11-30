@@ -68,12 +68,12 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
 4. For each requested mode in RUN_MODES, generate candidate issues as JSON.
 
    Modes and the skills to invoke:
-   - general: $copyedit-general
-   - repetition_dedup: $copyedit-repetition-dedup
-   - advanced_style: $copyedit-advanced-style
-   - logical_consistency: $copyedit-logical-consistency
-   - terminology_units: $copyedit-terminology-units
-   - ai_tells: $copyedit-ai-tells
+   - general: copyedit-general
+   - repetition_dedup: copyedit-repetition-dedup
+   - advanced_style: copyedit-advanced-style
+   - logical_consistency: copyedit-logical-consistency
+   - terminology_units: copyedit-terminology-units
+   - ai_tells: copyedit-ai-tells
 
    For each mode, invoke the relevant skill with:
 
@@ -84,14 +84,13 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
 
    This causes each mode skill to run its own internal false-positive filtering (always on) and then write a filtered issues JSON file to the suite workspace, without generating a markdown report.
 
-   Multi-agent guidance:
-   - If multi-agent is enabled, you may run these mode passes in parallel.
-   - If multi-agent is not enabled, run them sequentially in the same session.
+   The mode passes are independent: run them in parallel as subagents, each told to invoke its mode skill with the parameters above.
+   If subagents are unavailable, run them one after another in this session.
 
 5. Merge and de-duplicate issues:
 
    Run:
-   - python3 SKILL_DIR/scripts/merge_issues.py \
+   - uv run --no-project python SKILL_DIR/scripts/merge_issues.py \
        --out PROJECT_ROOT/.copyedit_suite/issues_merged.json \
        PROJECT_ROOT/.copyedit_suite/issues_general.json \
        PROJECT_ROOT/.copyedit_suite/issues_repetition_dedup.json \
@@ -105,7 +104,7 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
 6. False-positive and nitpick filtering (always on):
 
    - Load PROJECT_ROOT/.copyedit_suite/issues_merged.json.
-   - For each candidate issue, spawn one sub-agent, and in that sub-agent prompt include $copyedit-fp-filter plus the single issue object and enough of the input text to judge it.
+   - For each candidate issue, spawn one sub-agent. In its prompt, tell it to invoke the copyedit-fp-filter skill, and give it the single issue object, enough of the input text to judge it, and the OUTPUT_PATH for its decision file.
    - Each sub-agent must evaluate exactly one issue (no extra issues) and write a JSON decision to:
      PROJECT_ROOT/.copyedit_suite/decisions/<uid>.json
 
@@ -114,7 +113,7 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
    - Always filter anything that looks like a judgement call (style improvements, punctuation preferences, optional restructures).
 
    Then run:
-   - python3 SKILL_DIR/scripts/apply_fp_decisions.py \
+   - uv run --no-project python SKILL_DIR/scripts/apply_fp_decisions.py \
        --issues PROJECT_ROOT/.copyedit_suite/issues_merged.json \
        --decisions_dir PROJECT_ROOT/.copyedit_suite/decisions \
        --out PROJECT_ROOT/.copyedit_suite/issues_filtered.json
@@ -125,7 +124,7 @@ Throughout, SKILL_DIR means the directory that contains this SKILL.md file.
      PROJECT_ROOT/copyedit_feedback.md
 
    Run:
-   - python3 SKILL_DIR/scripts/render_report.py \
+   - uv run --no-project python SKILL_DIR/scripts/render_report.py \
        --issues PROJECT_ROOT/.copyedit_suite/issues_filtered.json \
        --out OUTPUT_PATH
 

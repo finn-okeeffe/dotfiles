@@ -100,8 +100,8 @@ Paths are relative to `cover-art/`. Orders must be positive and unique. Compute 
 From the skill directory:
 
 ```bash
-python3 scripts/build_release_seed.py /path/to/release-draft.json --output /path/to/release-seed.html
-python3 scripts/validate_release_pack.py /path/to/work-pack
+uv run --no-project python scripts/build_release_seed.py /path/to/release-draft.json --output /path/to/release-seed.html
+uv run --no-project python scripts/validate_release_pack.py /path/to/work-pack
 ```
 
 The seed builder represents only fields documented by MusicBrainz's release seeder. Keep everything else in the draft and follow-up file for reviewed post-creation edits.

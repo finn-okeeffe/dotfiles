@@ -1,6 +1,6 @@
 # How NeSI jobs are costed
 
-`scripts/nesi_cost.py` does these calculations. This method was worked out in the 10 November 2026 thread "GFCF Model NUTS Projections to Dev DB", where Finn asked for the cost of NUTS job 10721374 (16 cores, 64 GB, 3 h 56 m). The answer was 138.5 RSU. That thread quoted $5.03 at the public-sector price, but Finn has since said to always use the commercial price, which gives $5.66.
+`scripts/nesi_cost.py` does these calculations. Check figure: NUTS job 10721374 (16 cores, 64 GB, 3 h 56 m) cost 138.5 RSU, $5.66 at the commercial price.
 
 ## RSUs
 
