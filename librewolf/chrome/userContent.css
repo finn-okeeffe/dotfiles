@@ -1,0 +1,79 @@
+/*
+ * userContent.css — styles web-ish pages, here: the new tab page.
+ * Cherry blossom (winter plum) artwork on gruvbox dark hard.
+ * Image is referenced relatively: chrome/img/cherry-blossom.png → dotfiles/backgrounds/.
+ */
+
+@-moz-document url("about:newtab"), url("about:home") {
+  body {
+    background: #1d2021 !important;
+    color: #ebdbb2 !important;
+  }
+
+  /* artwork: centred, softly vignetted so it melts into gruvbox dark */
+  body::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background-image: url("img/cherry-blossom.png") !important;
+    background-size: min(70vh, 80vw) !important;
+    background-position: center 42% !important;
+    background-repeat: no-repeat !important;
+    opacity: 0.55 !important;
+    filter: saturate(0.9) brightness(0.95) drop-shadow(0 0 40px rgba(29, 32, 33, 0.4)) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  /* vignette to blend the cream paper into the dark background */
+  body::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background:
+      radial-gradient(ellipse at center,
+        rgba(29, 32, 33, 0) 0%,
+        rgba(29, 32, 33, 0) 35%,
+        rgba(29, 32, 33, 0.75) 78%,
+        rgba(29, 32, 33, 0.97) 100%) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  /* keep page content above the artwork layers */
+  .outer-wrapper, .top-site-outer, .search-wrapper, .pseudo-racing-tiles,
+  .section-top, .collapsible-section, #root {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  /* search box */
+  .search-wrapper input {
+    background: rgba(40, 40, 40, 0.92) !important;
+    border: 1px solid #504945 !important;
+    border-radius: 8px !important;
+    color: #ebdbb2 !important;
+  }
+  .search-wrapper input:focus {
+    border-color: #928374 !important;
+    box-shadow: none !important;
+  }
+  .search-wrapper .search-button { fill: #d5c4a1 !important; }
+
+  /* shortcut tiles */
+  .top-site-outer .tile {
+    background: rgba(60, 56, 54, 0.85) !important;
+    border-radius: 8px !important;
+  }
+  .top-site-outer .title .title-label {
+    color: #d5c4a1 !important;
+  }
+  .top-site-outer:hover .tile {
+    background: rgba(80, 73, 69, 0.9) !important;
+  }
+
+  /* hide promo/news widgets if present (keeps the page quiet) */
+  .ds-outer-wrapper, .discovery-stream, .collapsible-section[data-section-id="topstories"],
+  .section-title-container:has(+ .ds-list) {
+    display: none !important;
+  }
+}
