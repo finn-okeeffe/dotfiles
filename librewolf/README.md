@@ -12,6 +12,30 @@ Symlinked into the active profile by `install.sh`:
 - `sync-sidebery.sh` / `sync-sidebery.py` — push `sidebery-gruvbox.css` from this repo
   into the running browser (see below)
 
+## Windows
+
+`install.ps1` is the Windows counterpart of `install.sh` + `sync-sidebery.sh`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File \\wsl.localhost\<distro>\home\<user>\git\dotfiles\librewolf\install.ps1 -Restart
+```
+
+It *copies* everything into the active profile, so LibreWolf does not need WSL at
+run time; re-run it after changing this directory or `backgrounds/`. It also installs
+Sidebery if missing, pushes `sidebery-gruvbox.css`, adds a Bookmarks panel and binds
+Ctrl+E (clearing the built-in duplicate of Ctrl+K that owns it). Sidebery needs the
+bookmarks permission granted by hand, by clicking the Bookmarks panel once.
+
+- `-Restart` closes every LibreWolf window first and reopens the browser afterwards
+- `-SkipSidebery` only copies files, and works while LibreWolf is open
+
+## New tab background
+
+The artwork covers the whole page. On Windows every image in `backgrounds/` is copied
+into the profile and `install.ps1` generates `chrome/backgrounds.css`, which picks one
+at random per new tab (CSS `random()` choosing a frame of a paused animation). Linux
+has no generated file, so it shows `cherry-blossom.png`.
+
 ## Syncing the Sidebery styles
 
 Sidebery keeps its styles in `browser.storage.local` **inside the extension

@@ -21,6 +21,7 @@ blossom artwork in the new tab page and along the top of the sidebar.
 | `user.js` | `<profile>/user.js` | prefs, written at every start |
 | `sidebery-gruvbox.css` | Sidebery extension storage | sidebar styling |
 | `install.sh` | — | creates the symlinks above |
+| `install.ps1` | — | Windows: copies the files, generates `backgrounds.css`, sets up Sidebery |
 | `sync-sidebery.sh` / `.py` | — | pushes the sidebar CSS into the browser |
 
 Profile: `~/.config/librewolf/librewolf/tbiv70lo.default-release/`. `chrome/`
@@ -83,6 +84,13 @@ once. Always define locally, or give a fallback: `var(--gb-bg2, #504945)`.
 - Firefox's revamped sidebar uses a `<sidebar-panel-header>` custom element;
   the old `#sidebar-header` id no longer exists. Both are hidden in
   `userChrome.css`.
+
+- **Windows needs copies, not symlinks into WSL.** `userChrome.css` loads through
+  such a link, but `userContent.css` and its images do not (content processes are
+  sandboxed), and Windows cannot follow the Linux symlink `cherry-blossom.png`.
+- The `background-image` in `userContent.css` must not be `!important`: that
+  beats animations, and `backgrounds.css` picks its image with one.
+- On Windows Sidebery defaults to F1, and `key_search2` takes Ctrl+E first.
 
 ## Full-height sidebar
 

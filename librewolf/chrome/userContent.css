@@ -1,8 +1,13 @@
 /*
  * userContent.css — styles web-ish pages, here: the new tab page.
- * Cherry blossom (winter plum) artwork on gruvbox dark hard.
- * Image is referenced relatively: chrome/img/cherry-blossom.png → dotfiles/backgrounds/.
+ * Full-window artwork on gruvbox dark hard.
+ * Default image: chrome/img/cherry-blossom.png → dotfiles/backgrounds/.
+ * On Windows install.ps1 generates backgrounds.css, which overrides it with a
+ * random image from dotfiles/backgrounds/ per new tab. Where that file does
+ * not exist the import is ignored.
  */
+
+@import url("backgrounds.css");
 
 @-moz-document url("about:newtab"), url("about:home") {
   body {
@@ -10,21 +15,22 @@
     color: #ebdbb2 !important;
   }
 
-  /* artwork: centred, softly vignetted so it melts into gruvbox dark */
+  /* artwork: covering the window */
   body::before {
     content: "" !important;
     position: fixed !important;
     inset: 0 !important;
-    background-image: url("img/cherry-blossom.png") !important;
-    background-size: min(70vh, 80vw) !important;
-    background-position: center 42% !important;
+    /* no !important here: it would beat the animation in backgrounds.css */
+    background-image: url("img/cherry-blossom.png");
+    background-size: cover !important;
+    background-position: center !important;
     background-repeat: no-repeat !important;
     opacity: 0.55 !important;
-    filter: saturate(0.9) brightness(0.95) drop-shadow(0 0 40px rgba(29, 32, 33, 0.4)) !important;
+    filter: saturate(0.9) brightness(0.95) !important;
     pointer-events: none !important;
     z-index: 0 !important;
   }
-  /* vignette to blend the cream paper into the dark background */
+  /* light vignette: darkens the edges without hiding the artwork */
   body::after {
     content: "" !important;
     position: fixed !important;
@@ -32,9 +38,8 @@
     background:
       radial-gradient(ellipse at center,
         rgba(29, 32, 33, 0) 0%,
-        rgba(29, 32, 33, 0) 35%,
-        rgba(29, 32, 33, 0.75) 78%,
-        rgba(29, 32, 33, 0.97) 100%) !important;
+        rgba(29, 32, 33, 0) 55%,
+        rgba(29, 32, 33, 0.5) 100%) !important;
     pointer-events: none !important;
     z-index: 0 !important;
   }
