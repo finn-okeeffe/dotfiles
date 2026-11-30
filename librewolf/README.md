@@ -22,6 +22,25 @@ Sidebery settings → Styles editor → paste `sidebery-gruvbox.css` into
 -resize 500x192 img/cherry-blossom-band.webp` if the crop changes).
 Keybinding: **Ctrl+E** opens the sidebar.
 
+### The `--gb-*` palette must be defined locally
+
+Sidebery renders inside its own extension document, so the custom properties
+defined in `chrome/userChrome.css` are **not** visible to it. A reference like
+`background: var(--gb-bg2)` is invalid at computed-value time when `--gb-bg2`
+is undefined — the whole declaration is silently dropped, so the rule looks
+present in the file but paints nothing. That is what silently removed the
+active-tab highlight once already.
+
+`sidebery-gruvbox.css` therefore carries its own copy of the gruvbox palette
+in `:root` (`--gb-bg0` … `--gb-red2`). Keep it in sync with the palette block
+in `chrome/userChrome.css`.
+
+The active tab is highlighted with a lighter body (`--gb-bg2`), a bold
+`--gb-fg` title and a 3px `--gb-red2` bar on the leading edge. The bar is
+painted with a gradient, not an inset box-shadow: inset shadows are clipped to
+the padding box, so `inset 3px 0 0 red` punches a *gap* in the row instead of
+drawing a bar on it.
+
 ## Theming workflow
 
 `toolkit.legacyUserProfileCustomizations.stylesheets` is on, so edits to

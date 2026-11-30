@@ -7,7 +7,7 @@
   --s-toolbar-bg: #1d2021;
   --s-toolbar-fg: #d5c4a1;
   --s-toolbar-border: #504945;
-  --s-act-el-bg: #3c3836;
+  --s-act-el-bg: #504945;
   --s-act-el-fg: #ebdbb2;
   --s-act-el-border: #cc241d;
   --s-popup-bg: #282828;
@@ -21,6 +21,24 @@
   --scroll-color: #504945;
   --scrollbar-color: #504945;
   --sep-opacity: 0.35;
+
+  /* gruvbox dark hard palette — LOCAL COPY.
+     Sidebery renders inside its own extension document, so the vars
+     defined in chrome/userChrome.css are NOT visible here. Every
+     var(--gb-*) reference without a definition is invalid at
+     computed-value time and the whole declaration is dropped — that
+     is exactly what killed the active-tab highlight. Keep in sync
+     with chrome/userChrome.css. */
+  --gb-bg0h: #1d2021;
+  --gb-bg0:  #282828;
+  --gb-bg1:  #3c3836;
+  --gb-bg2:  #504945;
+  --gb-bg3:  #665c54;
+  --gb-fg:   #ebdbb2;
+  --gb-fg2:  #d5c4a1;
+  --gb-gray: #a89984;
+  --gb-red:  #cc241d;
+  --gb-red2: #fb4934;
 }
 
 /* ── Cherry blossom band ─────────────────────────────────────────────
@@ -58,13 +76,35 @@
 /* tab rows: gruvbox greys, red accent border on the active row */
 .Tab .body {
   background: var(--gb-bg0) !important;
+  box-shadow: none !important;
 }
+.Tab .title {
+  color: var(--gb-fg2) !important;
+}
+
+/* Active row: brighter body + a red accent bar on the leading edge.
+   The bar is painted with a gradient, NOT with an inset box-shadow:
+   inset shadows are clipped to the padding box, so "inset 3px 0 0 red"
+   punches a gap in the row instead of drawing a bar on it. */
 .Tab[data-active=true] .body {
-  background: var(--gb-bg2) !important;
-  box-shadow: inset 0 0 0 1px var(--gb-red) !important;
+  background: linear-gradient(90deg,
+    var(--gb-red2) 0 3px,
+    var(--gb-bg2) 3px) !important;
+  box-shadow: inset 0 0 0 1px rgba(251, 73, 52, 0.28) !important;
 }
+.Tab[data-active=true] .title {
+  color: var(--gb-fg) !important;
+  font-weight: 600 !important;
+}
+
+/* hover: lift inactive rows, but keep the active row's highlight */
 .Tab .body:hover {
   background: var(--gb-bg1) !important;
+}
+.Tab[data-active=true] .body:hover {
+  background: linear-gradient(90deg,
+    var(--gb-red2) 0 3px,
+    var(--gb-bg2) 3px) !important;
 }
 
 /* the "+ / new-tab" area: no lighter panels, blends into the body */
