@@ -16,7 +16,7 @@ user_pref("browser.toolbars.bookmarks.visibility", "never");
 // --- Browser Toolbox for live CSS development ---
 user_pref("devtools.chrome.enabled", true);
 user_pref("devtools.debugger.remote-enabled", true);
-user_pref("devtools.debugger.prompt-connection", false);
+user_pref("devtools.debugger.prompt-connection", true);
 
 // --- Passwords: Bitwarden only; disable the built-in manager completely ---
 user_pref("signon.rememberSignons", false);
