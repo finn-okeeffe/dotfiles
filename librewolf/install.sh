@@ -7,14 +7,12 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROF_ROOT="${HOME}/.config/librewolf/librewolf"
 
-# Prefer the profile marked Default in installs.ini/profiles.ini for this install.
+# Prefer the Default= profile in the [Install...] section of profiles.ini.
 PROFILE=""
 if [[ -f "$PROF_ROOT/profiles.ini" ]]; then
-  PROFILE=$(awk -F= '/^\[Install/ {inst=1; path=""} /^Default=/ {d=$2} /^Path=/ {p=$2} END{}' "$PROF_ROOT/profiles.ini" 2>/dev/null || true)
-  # simpler: read Default= under the [Install...] section
   PROFILE=$(python3 - "$PROF_ROOT/profiles.ini" <<'PY'
 import sys, configparser
-c = configparser.ConfigParser()
+c = configparser.RawConfigParser()
 c.read(sys.argv[1])
 for s in c.sections():
     if s.startswith("Install"):
@@ -26,7 +24,7 @@ fi
 if [[ -z "$PROFILE" ]]; then
   PROFILE=$(python3 - "$PROF_ROOT/profiles.ini" <<'PY'
 import sys, configparser
-c = configparser.ConfigParser()
+c = configparser.RawConfigParser()
 c.read(sys.argv[1])
 for s in c.sections():
     if s.startswith("Profile") and c[s].get("Default") == "1":
@@ -36,6 +34,7 @@ PY
 )
 fi
 PROF_DIR="$PROF_ROOT/$PROFILE"
+[[ "$PROFILE" == /* ]] && PROF_DIR="$PROFILE"  # IsRelative=0
 if [[ -z "$PROFILE" || ! -d "$PROF_DIR" ]]; then
   echo "Could not find a LibreWolf profile under $PROF_ROOT" >&2
   exit 1

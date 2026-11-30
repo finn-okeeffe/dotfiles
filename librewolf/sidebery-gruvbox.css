@@ -42,8 +42,8 @@
 }
 
 /* ── Cherry blossom band ─────────────────────────────────────────────
-   Painted on #root: blossom image pinned to the top 96px (aspect-safe
-   cover crop), a gradient fading it into gruvbox dark right above the
+   Painted on #root: blossom image pinned to the top at natural scale
+   (full width, not cropped), a gradient fading it into gruvbox dark right above the
    tab list. The nav bar stretches over the band with a transparent
    background, so its icons rest in the darkened lower part. */
 

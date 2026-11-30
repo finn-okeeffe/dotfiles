@@ -16,23 +16,41 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN="${LIBREWOLF_BIN:-/usr/share/librewolf/librewolf}"
 MARIONETTE_PORT=2828
 
-echo "==> restarting LibreWolf with marionette"
-pkill -TERM -x librewolf 2>/dev/null || true
-sleep 4
-MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 setsid "$BIN" --no-remote --marionette >/tmp/librewolf-sync.log 2>&1 &
+LOG="$(mktemp -t librewolf-sync.XXXXXX.log)"
 
+stop_browser() {
+  pkill -TERM -x librewolf 2>/dev/null || true
+  for _ in $(seq 1 30); do
+    pgrep -x librewolf >/dev/null || return 0
+    sleep 0.5
+  done
+  echo "LibreWolf did not shut down" >&2
+  return 1
+}
+
+restart_clean() {
+  echo "==> restarting LibreWolf clean"
+  stop_browser || return 1
+  setsid "$BIN" >/dev/null 2>&1 &
+  sleep 3
+}
+
+echo "==> restarting LibreWolf with marionette"
+stop_browser
+# from here on, never leave the browser under automation, even on failure
+trap restart_clean EXIT
+MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 setsid "$BIN" --no-remote --marionette >"$LOG" 2>&1 &
+
+up=0
 for _ in $(seq 1 20); do
-  ss -tln 2>/dev/null | grep -q ":${MARIONETTE_PORT:-2828}" && break
+  if ss -tlnH "sport = :$MARIONETTE_PORT" 2>/dev/null | grep -q .; then up=1; break; fi
   sleep 2
 done
+if [[ "$up" != 1 ]]; then
+  echo "marionette did not come up, see $LOG" >&2
+  exit 1
+fi
 sleep 3
 
 echo "==> pushing sidebery-gruvbox.css"
 python3 "$REPO_DIR/sync-sidebery.py" "$@"
-
-echo "==> restarting LibreWolf clean"
-pkill -TERM -x librewolf 2>/dev/null || true
-sleep 4
-setsid "$BIN" >/dev/null 2>&1 &
-sleep 3
-echo "==> done"

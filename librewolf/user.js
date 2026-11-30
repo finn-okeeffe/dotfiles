@@ -21,7 +21,7 @@ user_pref("devtools.debugger.prompt-connection", false);
 // --- Passwords: Bitwarden only; disable the built-in manager completely ---
 user_pref("signon.rememberSignons", false);
 user_pref("signon.autofillForms", false);
-user_pref("signon.autofillFormsHttps", false);
+user_pref("signon.autofillForms.http", false);
 user_pref("signon.privateBrowsingCapture.enabled", false);
 user_pref("browser.formfill.enable", false);
 user_pref("extensions.formautofill.addresses.enabled", false);

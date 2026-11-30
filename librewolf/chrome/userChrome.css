@@ -5,8 +5,9 @@
  * Changes apply on restart. Images live in ./img/ (relative paths keep this portable).
  */
 
-@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
-@namespace html url("http://www.w3.org/1999/xhtml");
+/* No default @namespace on purpose: declaring XUL as the default would also
+   restrict bare :root/#id/.class selectors to XUL elements, and the document
+   root, <body> and the URL bar are XHTML. */
 
 :root {
   /* gruvbox dark hard */
@@ -35,15 +36,16 @@
   --gb-orange2:#fe8019;
 
   /* wiring into Firefox's own variables */
-  --toolbar-bgcolor: var(--gb-bg0h) !important;
+  --toolbox-background-color: var(--gb-bg0h) !important;
+  --toolbar-background-color: var(--gb-bg0h) !important;
+  --toolbar-text-color: var(--gb-fg) !important;
   --toolbar-color: var(--gb-fg) !important;
-  --arrowpanel-background: var(--gb-bg0) !important;
-  --arrowpanel-color: var(--gb-fg) !important;
-  --arrowpanel-border-color: var(--gb-bg2) !important;
-  --panel-background: var(--gb-bg0) !important;
-  --panel-color: var(--gb-fg) !important;
+  --panel-background-color: var(--gb-bg0) !important;
+  --panel-text-color: var(--gb-fg) !important;
+  --panel-border-color: var(--gb-bg2) !important;
   --sidebar-background-color: var(--gb-bg0h) !important;
-  --urlbar-box-bgcolor: var(--gb-bg0) !important;
+  --sidebar-text-color: var(--gb-fg) !important;
+  --urlbar-background-color: var(--gb-bg0) !important;
   --lwt-accent-color: var(--gb-bg0h) !important;
 }
 
@@ -75,17 +77,17 @@
 }
 
 /* ── URL bar ───────────────────────────────────────────────────────── */
-#urlbar-background, #searchbar {
+.urlbar-background, #searchbar {
   background: var(--gb-bg0) !important;
   border: 1px solid var(--gb-bg2) !important;
   border-radius: 6px !important;
   color: var(--gb-fg) !important;
 }
-#urlbar[focused="true"] > #urlbar-background {
+#urlbar[focused] > .urlbar-background {
   border-color: var(--gb-gray2) !important;
   background: var(--gb-bg1) !important;
 }
-#urlbar html|input, #urlbar .urlbar-input {
+#urlbar .urlbar-input {
   color: var(--gb-fg) !important;
 }
 .urlbarView {
@@ -127,7 +129,7 @@
   background: var(--gb-bg2) !important;
 }
 .tab-icon-image { fill: var(--gb-fg2) !important; }
-.tabs-alltabs-button, .tabs-closebutton { color: var(--gb-gray) !important; }
+#alltabs-button, .tab-close-button { color: var(--gb-gray) !important; }
 
 /* ── Sidebar (hosts Sidebery) ──────────────────────────────────────── */
 #sidebar-box {
@@ -137,7 +139,7 @@
 /* native sidebar panel header ("Tabs" title + close button): hidden —
    Ctrl+E toggles the sidebar, Sidebery has its own nav row */
 #sidebar-header,
-#sidebar-panel-header, html|sidebar-panel-header {
+#sidebar-panel-header {
   display: none !important;
 }
 #sidebar-header {
@@ -155,22 +157,82 @@
 /* native sidebar split (when using several native panels) */
 #sidebar-splitter { background: var(--gb-bg2) !important; }
 
+/* ── Full-height sidebar ──────────────────────────────────────────────
+   #sidebar-box normally sits inside #browser, i.e. *below* the nav bar, so
+   the sidebar only covers the lower part of the window and the nav bar runs
+   the full width. Taking the box out of flow lets it span the whole window
+   height; the nav bar and the content area then give up the same width on
+   the sidebar side, so the top bar stops at the sidebar instead of running
+   underneath it.
+
+   The width lives in one variable (--gb-sidebar-width) because CSS cannot
+   read the width the splitter writes into the element's inline style — the
+   splitter is therefore hidden, and the sidebar is resized by editing the
+   variable.
+
+   In DOM fullscreen (e.g. a fullscreen video) Firefox collapses the sidebar
+   without setting [hidden], so the insets must be dropped there too or the
+   video keeps an empty strip. */
+:root {
+  --gb-sidebar-width: 340px;
+}
+
+#browser {
+  /* the sidebar positions itself against the window, not against #browser */
+  position: static !important;
+}
+
+#sidebar-box:not([hidden]) {
+  position: absolute !important;
+  inset-block: 0 !important;
+  inset-inline-end: 0 !important;
+  width: var(--gb-sidebar-width) !important;
+  min-width: var(--gb-sidebar-width) !important;
+  max-width: var(--gb-sidebar-width) !important;
+  z-index: 3 !important; /* Firefox sets its own z-index; author rules win otherwise */
+}
+
+/* the nav bar (and the rest of the toolbox) stops at the sidebar */
+:root:not([inDOMFullscreen]):has(#sidebar-box:not([hidden])) #navigator-toolbox {
+  padding-inline-end: var(--gb-sidebar-width) !important;
+}
+/* …and so does the content area, so nothing hides under the sidebar */
+:root:not([inDOMFullscreen]):has(#sidebar-box:not([hidden])) #tabbrowser-tabbox {
+  margin-inline-end: var(--gb-sidebar-width) !important;
+}
+/* dragging it would resize the box without moving anything else */
+#sidebar-splitter { display: none !important; }
+
+/* if sidebar.position_start is ever flipped, mirror the whole thing */
+#sidebar-box:not([hidden]):not([sidebar-positionend]) {
+  inset-inline-end: auto !important;
+  inset-inline-start: 0 !important;
+}
+:root:not([inDOMFullscreen]):has(#sidebar-box:not([hidden]):not([sidebar-positionend])) #navigator-toolbox {
+  padding-inline-end: 0 !important;
+  padding-inline-start: var(--gb-sidebar-width) !important;
+}
+:root:not([inDOMFullscreen]):has(#sidebar-box:not([hidden]):not([sidebar-positionend])) #tabbrowser-tabbox {
+  margin-inline-end: 0 !important;
+  margin-inline-start: var(--gb-sidebar-width) !important;
+}
+
 /* ── Popups / menus / dropdown panels ──────────────────────────────── */
 menupopup, panel {
-  --panel-background: var(--gb-bg0) !important;
-  --panel-color: var(--gb-fg) !important;
-  background: var(--gb-bg0) !important;
-  color: var(--gb-fg) !important;
-  border: 1px solid var(--gb-bg2) !important;
+  /* variables only: the visible box is the shadow ::part(content); a background
+     on the element itself would also fill its transparent shadow margin */
+  --panel-background-color: var(--gb-bg0) !important;
+  --panel-text-color: var(--gb-fg) !important;
+  --panel-border-color: var(--gb-bg2) !important;
 }
 menuitem, menu {
   color: var(--gb-fg) !important;
 }
-menuitem:hover:not([disabled=true]), menu:hover:not([disabled=true]) {
+menuitem:hover:not([disabled]), menu:hover:not([disabled]) {
   background: var(--gb-bg2) !important;
   color: var(--gb-fg) !important;
 }
-menuitem[disabled=true] { color: var(--gb-gray2) !important; }
+menuitem[disabled] { color: var(--gb-gray2) !important; }
 menuseparator {
   border-top: 1px solid var(--gb-bg2) !important;
 }

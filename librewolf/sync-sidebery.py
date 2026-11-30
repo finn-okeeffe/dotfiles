@@ -33,13 +33,19 @@ class Marionette:
         self.buf = b""
         self.next_id = 0
 
+    def _recv(self):
+        data = self.sock.recv(65536)
+        if not data:
+            raise ConnectionError("marionette closed the connection")
+        return data
+
     def _recv_msg(self):
         while b":" not in self.buf:
-            self.buf += self.sock.recv(65536)
+            self.buf += self._recv()
         n, rest = self.buf.split(b":", 1)
         n = int(n)
         while len(rest) < n:
-            rest += self.sock.recv(65536)
+            rest += self._recv()
         payload, self.buf = rest[:n], rest[n:]
         return json.loads(payload)
 
@@ -87,24 +93,33 @@ let { ExtensionStorageIDB } = ChromeUtils.importESModule("resource://gre/modules
 let { ExtensionParent } = ChromeUtils.importESModule("resource://gre/modules/ExtensionParent.sys.mjs");
 let { ExtensionStorage } = ChromeUtils.importESModule("resource://gre/modules/ExtensionStorage.sys.mjs");
 const [extId, css] = arguments;
-const results = {};
-ExtensionStorage.set(extId, {sidebarCSS: css}).then(() => results.json = "ok", () => results.json = "ERR");
 (async () => {
+  const results = {};
+  try {
+    await ExtensionStorage.set(extId, {sidebarCSS: css});
+    results.json = "ok";
+  } catch (e) { results.json = "ERR " + e; }
   try {
     const ext = ExtensionParent.GlobalManager.getExtension(extId);
     const conn = await ExtensionStorageIDB.open(ExtensionStorageIDB.getStoragePrincipal(ext), ext.hasPermission("unlimitedStorage"));
     await conn.set({sidebarCSS: css});
+    // read it back: this is the backend the browser actually uses once the
+    // extension has been migrated (the default), storage.js is then ignored
+    results.matches = (await conn.get("sidebarCSS")).sidebarCSS === css;
     results.idb = "ok";
-  } catch (e) { results.idb = "ERR"; }
+  } catch (e) { results.idb = "ERR " + e; }
   globalThis.__push = results;
 })();
 return "started";
 """
 
-RELOAD_SCRIPT = """
-const el = document.getElementById('sidebar');
-return JSON.stringify({open: !!el && el.hasAttribute('open')});
-"""
+RESULT_SCRIPT = "return JSON.stringify(globalThis.__push);"
+
+
+def execute(m, script, args=()):
+    r = m.cmd("WebDriver:ExecuteScript",
+              {"script": script, "args": list(args), "sandbox": "system", "newSandbox": False})
+    return r["value"]
 
 
 def press(m, *keys):
@@ -125,11 +140,14 @@ def press(m, *keys):
 def main():
     shot = None
     if "--shot" in sys.argv:
-        shot = sys.argv[sys.argv.index("--shot") + 1]
+        i = sys.argv.index("--shot") + 1
+        if i >= len(sys.argv):
+            sys.exit("--shot needs a file name")
+        shot = sys.argv[i]
 
     if not os.path.isfile(CSS_FILE):
         sys.exit(f"stylesheet not found: {CSS_FILE}")
-    css = open(CSS_FILE).read()
+    css = open(CSS_FILE, encoding="utf-8").read()
 
     profile, ext_id = find_profile_and_extension()
     print(f"profile : {profile or '(not found)'}")
@@ -139,9 +157,16 @@ def main():
     m._recv_msg()
     m.cmd("WebDriver:NewSession", {"capabilities": {}})
     m.cmd("Marionette:SetContext", {"value": "chrome"})
-    m.cmd("WebDriver:ExecuteScript",
-          {"script": PUSH_SCRIPT, "args": [ext_id, css], "sandbox": "system", "newSandbox": False})
-    time.sleep(3)
+    execute(m, PUSH_SCRIPT, [ext_id, css])
+    result = "pending"
+    for _ in range(20):
+        time.sleep(0.5)
+        result = json.loads(execute(m, RESULT_SCRIPT))
+        if result != "pending":
+            break
+    print(f"push    : {result}")
+    if result == "pending" or not result.get("matches"):
+        sys.exit("push failed: the stylesheet did not reach Sidebery's storage")
 
     # reload the sidebar so the new stylesheet is applied
     press(m, "^e")
@@ -155,23 +180,6 @@ def main():
             f.write(base64.b64decode(r.get("screenshot") or r.get("value")))
         print(f"screenshot: {shot}")
 
-    # verify what actually landed on disk
-    if profile:
-        store = os.path.join(
-            profile, "browser-extension-data", ext_id, "storage.js")
-        if os.path.isfile(store):
-            try:
-                stored = json.load(open(store)).get("sidebarCSS", "")
-            except (json.JSONDecodeError, OSError):
-                stored = ""
-            if stored:
-                same = stored == css
-                print(f"stored   : {len(stored)} bytes, matches file: {same}")
-                print(f"palette  : {'--gb-bg0:' in stored}")
-            else:
-                print("stored   : (could not read storage.js)")
-        else:
-            print("stored   : storage.js not found (browser may still be writing)")
     print("done — restart LibreWolf (without --marionette) to see it")
 
 

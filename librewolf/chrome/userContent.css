@@ -64,7 +64,7 @@
     background: rgba(60, 56, 54, 0.85) !important;
     border-radius: 8px !important;
   }
-  .top-site-outer .top-site-label {
+  .top-site-outer .title .title-label {
     color: #d5c4a1 !important;
   }
   .top-site-outer:hover .tile {

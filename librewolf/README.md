@@ -3,7 +3,7 @@
 Symlinked into the active profile by `install.sh`:
 
 - `chrome/` → `<profile>/chrome` — `userChrome.css` (browser UI), `userContent.css`
-  (new tab page), `img/` (images, symlinked into `../backgrounds/`)
+  (new tab page), `img/` (sidebar band, and a symlink into the repo's `backgrounds/`)
 - `user.js` → `<profile>/user.js` — prefs: Sidebery sidebar on the right, bookmarks
   bar hidden, DRM on, built-in password manager off (Bitwarden only), stylesheet
   loading + Browser Toolbox enabled
@@ -26,8 +26,8 @@ pushed into the browser, which is what `sync-sidebery.sh` is for:
 
 It restarts LibreWolf with `--marionette`, writes the stylesheet into both
 possible storage backends (JSON file *and* IndexedDB — which one is active
-depends on the build), reloads the sidebar, prints whether the stored bytes
-match the repo file, and finally restarts LibreWolf without automation.
+depends on the build), reloads the sidebar, reads the stylesheet
+back from IndexedDB and fails if it does not match the repo file, and finally restarts LibreWolf without automation.
 
 If you ever edit the styles by hand instead: Sidebery settings → Styles
 editor → *Sidebar style* → paste the file.
@@ -40,9 +40,23 @@ panels, plus a cherry blossom band at the top (nav bar stretched over a 96px
 band; blossom fades into the dark above the tab list). If it ever resets:
 Sidebery settings → Styles editor → paste `sidebery-gruvbox.css` into
 "Sidebar style" (the blossom band is embedded as a data URI; regenerate with
-`magick backgrounds/cherry-blossom.png -crop 2400x1000+150+150 +repage
--resize 500x192 img/cherry-blossom-band.webp` if the crop changes).
+`magick backgrounds/cherry-blossom.png -resize 928x522 -quality 82
+librewolf/chrome/img/cherry-blossom-band.webp` from the repo root).
 Keybinding: **Ctrl+E** opens the sidebar.
+
+### The sidebar runs the full window height
+
+While the sidebar is open it covers the whole height of the window, and the
+nav bar stops where the sidebar starts instead of running the full width.
+`userChrome.css` does this by taking `#sidebar-box` out of the flow
+(`position: absolute`) and giving the nav bar and the content area the same
+inset.
+
+The width is the `--gb-sidebar-width` variable in `userChrome.css` (340px);
+because CSS cannot read the width the sidebar splitter writes into the
+element's inline style, the splitter is hidden and the variable is the only
+way to resize the sidebar. Closing the sidebar (Ctrl+E) restores the normal
+full-width layout.
 
 ### The `--gb-*` palette must be defined locally
 
