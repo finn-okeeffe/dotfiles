@@ -10,7 +10,7 @@
     2. every image in ../backgrounds -> <profile>/chrome/img/backgrounds, plus a generated
        chrome/backgrounds.css that picks one at random for each new tab
     3. Sidebery: install it if missing, push sidebery-gruvbox.css, add a Bookmarks panel,
-       bind Ctrl+E (needs LibreWolf closed, or -Restart)
+       bind Ctrl+E and Ctrl+Q (needs LibreWolf closed, or -Restart)
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File \\wsl.localhost\<distro>\home\<user>\git\dotfiles\librewolf\install.ps1 -Restart
@@ -194,7 +194,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await db.set({ sidebarCSS: css });
   // Sidebery's Windows default is F1, and the built-in key_search2 (a second Ctrl+K) owns Ctrl+E
   await ext.shortcuts.updateCommand({ name: "_execute_sidebar_action", shortcut: "Ctrl+E" });
-  ChromeUtils.importESModule("moz-src:///browser/components/customkeys/CustomKeys.sys.mjs").CustomKeys.clearKey("key_search2");
+  const { CustomKeys } = ChromeUtils.importESModule("moz-src:///browser/components/customkeys/CustomKeys.sys.mjs");
+  CustomKeys.clearKey("key_search2");
+  // quit is Ctrl+Shift+Q on Windows; the theme hides the window buttons, so make it Ctrl+Q as on Linux
+  CustomKeys.changeKey("key_quitApplication", { modifiers: "accel", key: "Q" });
   await addon.reload();
   await sleep(3000);
   db = await open(await getExt());

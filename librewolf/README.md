@@ -23,7 +23,8 @@ powershell -ExecutionPolicy Bypass -File \\wsl.localhost\<distro>\home\<user>\gi
 It *copies* everything into the active profile, so LibreWolf does not need WSL at
 run time; re-run it after changing this directory or `backgrounds/`. It also installs
 Sidebery if missing, pushes `sidebery-gruvbox.css`, adds a Bookmarks panel and binds
-Ctrl+E (clearing the built-in duplicate of Ctrl+K that owns it). Sidebery needs the
+Ctrl+E (clearing the built-in duplicate of Ctrl+K that owns it). Ctrl+Q quits
+(Windows defaults to Ctrl+Shift+Q), since the theme hides the window buttons. Sidebery needs the
 bookmarks permission granted by hand, by clicking the Bookmarks panel once.
 
 - `-Restart` closes every LibreWolf window first and reopens the browser afterwards
