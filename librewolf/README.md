@@ -22,13 +22,32 @@ powershell -ExecutionPolicy Bypass -File \\wsl.localhost\<distro>\home\<user>\gi
 
 It *copies* everything into the active profile, so LibreWolf does not need WSL at
 run time; re-run it after changing this directory or `backgrounds/`. It also installs
-Sidebery if missing, pushes `sidebery-gruvbox.css`, adds a Bookmarks panel and binds
-Ctrl+E (clearing the built-in duplicate of Ctrl+K that owns it). Ctrl+Q quits
-(Windows defaults to Ctrl+Shift+Q), since the theme hides the window buttons. Sidebery needs the
+Sidebery if missing, pushes `sidebery-gruvbox.css`, adds a Bookmarks panel and sets the
+shortcuts below. Ctrl+Q quits (Windows defaults to Ctrl+Shift+Q), since the theme hides the
+window buttons. Sidebery needs the
 bookmarks permission granted by hand, by clicking the Bookmarks panel once.
 
 - `-Restart` closes every LibreWolf window first and reopens the browser afterwards
 - `-SkipSidebery` only copies files, and works while LibreWolf is open
+
+### Shortcuts set by install.ps1
+
+| Keys | Action |
+|---|---|
+| F1 | open/close the sidebar (Ctrl+E on Linux) |
+| Alt+A | search tabs (Down then Enter opens a match; "Nothing found": Enter jumps to the panel that has one) |
+| Alt+, / Alt+. | previous/next panel (Sidebery default) |
+| Alt+Q | previously active panel |
+| Alt+W | previously active tab |
+| Ctrl+Shift+F1 … F9 | switch to panel 1–9 (not 7: F7 is caret browsing) |
+| Ctrl+Alt+F1 … F9 | move the selected/active tab to panel 1–9 (not 7) |
+| Alt+C | unload all tabs in inactive panels |
+| Ctrl+Alt+O / Ctrl+Alt+R | activate / reset the selection |
+| Ctrl+Q | quit |
+
+LibreWolf's fingerprinting protection hides Alt from pages, so Vimium takes Alt+X as `x`
+and Alt+digits as counts: only use Alt with keys Vimium does not map. Vimium also beats
+Ctrl+E and Ctrl+Y on web pages, hence F1 for the sidebar.
 
 ## New tab background
 
@@ -61,8 +80,8 @@ editor → *Sidebar style* → paste the file.
 
 Tabs + collapsible groups + bookmarks tree in one sidebar. Sidebery's stored
 config was seeded with a gruvbox-styled sidebar containing Tabs and Bookmarks
-panels, plus a cherry blossom band at the top (nav bar stretched over a 96px
-band; blossom fades into the dark above the tab list). If it ever resets:
+panels, plus a cherry blossom band at the top (nav bar stretched over a 144px
+band showing the active panel's name; blossom fades into the dark above the tab list). If it ever resets:
 Sidebery settings → Styles editor → paste `sidebery-gruvbox.css` into
 "Sidebar style" (the blossom band is embedded as a data URI; regenerate with
 `magick backgrounds/cherry-blossom.png -resize 928x522 -quality 82

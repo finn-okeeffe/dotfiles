@@ -200,6 +200,11 @@
 :root:not([inDOMFullscreen]):has(#sidebar-box:not([hidden])) #tabbrowser-tabbox {
   margin-inline-end: var(--gb-sidebar-width) !important;
 }
+/* square corners where the sidebar and the page meet (Firefox rounds both) */
+#sidebar-box,
+.browserContainer {
+  border-radius: 0 !important;
+}
 /* dragging it would resize the box without moving anything else */
 #sidebar-splitter { display: none !important; }
 

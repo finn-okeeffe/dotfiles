@@ -10,7 +10,7 @@
     2. every image in ../backgrounds -> <profile>/chrome/img/backgrounds, plus a generated
        chrome/backgrounds.css that picks one at random for each new tab
     3. Sidebery: install it if missing, push sidebery-gruvbox.css, add a Bookmarks panel,
-       bind Ctrl+E and Ctrl+Q (needs LibreWolf closed, or -Restart)
+       set the shortcuts (needs LibreWolf closed, or -Restart)
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File \\wsl.localhost\<distro>\home\<user>\git\dotfiles\librewolf\install.ps1 -Restart
@@ -192,10 +192,26 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     out.bookmarksPanel = "added";
   }
   await db.set({ sidebarCSS: css });
-  // Sidebery's Windows default is F1, and the built-in key_search2 (a second Ctrl+K) owns Ctrl+E
-  await ext.shortcuts.updateCommand({ name: "_execute_sidebar_action", shortcut: "Ctrl+E" });
+  // LibreWolf's fingerprinting protection hides Alt from pages, so Vimium sees Alt+X as a plain x and
+  // digits as counts. Alt is only safe with keys Vimium does not map (a c q w , .); Ctrl is not hidden.
+  // Also avoided: the menu bar's Alt letters, Easy Container Shortcuts and Bitwarden.
+  const keys = {
+    _execute_sidebar_action: "F1", // not Ctrl+E: Vimium scrolls with it and wins on web pages
+    search: "Alt+A",
+    switch_to_prev_panel: "Alt+Q",
+    activate_prev_active_tab_c: "Alt+W",
+    unload_all_tabs_in_inact_panels: "Alt+C",
+    activate: "Ctrl+Alt+O", // default Alt+Space is the Windows window menu
+    reset_selection: "Ctrl+Alt+R", // default Alt+R reloads the page through Vimium
+  };
+  for (let i = 1; i <= 9; i++) {
+    if (i === 7) continue; // F7 prompts for caret browsing, whatever the modifiers
+    keys["switch_to_panel_" + (i - 1)] = "Ctrl+Shift+F" + i;
+    keys["move_tabs_to_panel_" + (i - 1)] = "Ctrl+Alt+F" + i;
+  }
+  for (const [name, shortcut] of Object.entries(keys)) await ext.shortcuts.updateCommand({ name, shortcut });
   const { CustomKeys } = ChromeUtils.importESModule("moz-src:///browser/components/customkeys/CustomKeys.sys.mjs");
-  CustomKeys.clearKey("key_search2");
+  CustomKeys.resetKey("key_search2"); // earlier versions cleared it to free Ctrl+E
   // quit is Ctrl+Shift+Q on Windows; the theme hides the window buttons, so make it Ctrl+Q as on Linux
   CustomKeys.changeKey("key_quitApplication", { modifiers: "accel", key: "Q" });
   await addon.reload();

@@ -90,7 +90,9 @@ once. Always define locally, or give a fallback: `var(--gb-bg2, #504945)`.
   sandboxed), and Windows cannot follow the Linux symlink `cherry-blossom.png`.
 - The `background-image` in `userContent.css` must not be `!important`: that
   beats animations, and `backgrounds.css` picks its image with one.
-- On Windows Sidebery defaults to F1, and `key_search2` takes Ctrl+E first.
+- With `privacy.resistFingerprinting`, pages do not see Alt: Vimium takes Alt+X as `x` and
+  Alt+digit as a count, and it wins over extension shortcuts on web pages. Ctrl+E loses to
+  Vimium too, so `install.ps1` binds the sidebar to F1.
 
 ## Full-height sidebar
 
