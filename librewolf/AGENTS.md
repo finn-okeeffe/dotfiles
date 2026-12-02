@@ -72,6 +72,16 @@ once. Always define locally, or give a fallback: `var(--gb-bg2, #504945)`.
   stops working, grep the CSS in `/usr/share/librewolf/{,browser/}omni.ja`.
 - userChrome is a *user* sheet: without `!important` it loses to Firefox's
   own rules.
+- The address-bar dropdown is painted by `.urlbarView-background` (joined to
+  `#urlbar[open] > .urlbar-background`), not by `.urlbarView`. A background on
+  `.urlbarView` alone does nothing, and the dropdown came out `bg2`, the same
+  colour as the selected row, so the selection disappeared.
+- Running `install.ps1` from WSL: `powershell.exe`/`pwsh.exe` may not be on
+  PATH, and backslashes in `\\wsl.localhost\...` get mangled when the command
+  is quoted inline. Call it by full path from a script:
+  `"/mnt/c/Program Files/PowerShell/7/pwsh.exe" -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w install.ps1)" -Restart`
+  (run from `/mnt/c`, so Windows does not start in a UNC directory). The distro
+  is `FedoraLinux-42`.
 - `display: contents` does not work on XUL boxes, so the sidebar cannot be
   hoisted out of `#browser` into the window's box layout. `position:
   absolute` is the way out (see "Full-height sidebar").

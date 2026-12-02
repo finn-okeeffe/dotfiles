@@ -94,14 +94,41 @@
   background: var(--gb-bg0) !important;
   color: var(--gb-fg) !important;
 }
-.urlbarView-row:hover, .urlbarView-row[selected] {
-  background: var(--gb-bg2) !important;
+/* The dropdown is painted by .urlbarView-background, joined to the input's
+   .urlbar-background while open; both take bg0 so the rows sit on the same
+   colour as Sidebery's tab list. */
+.urlbarView-background,
+#urlbar[open] > .urlbar-background {
+  background: var(--gb-bg0) !important;
+}
+
+/* Result rows match Sidebery's tab rows: square, bg1 on hover, and the
+   selected row (arrow keys or hover-click target) drawn like the active tab:
+   bg2 with a red bar on the leading edge and a faint red outline. Rows keep a
+   transparent border with background-clip: padding-box, so the gradient bar
+   starts at the visible edge of the row. */
+.urlbarView-row {
+  border-radius: 0 !important;
+}
+.urlbarView-row[row-selectable]:not([selected]):hover {
+  background: var(--gb-bg1) !important;
+}
+.urlbarView-row[selected] {
+  background: linear-gradient(90deg,
+    var(--gb-red2) 0 3px,
+    var(--gb-bg2) 3px) padding-box !important;
+  box-shadow: inset 0 0 0 1px rgba(251, 73, 52, 0.28) !important;
+  color: var(--gb-fg) !important;
 }
 .urlbarView-url {
   color: var(--gb-aqua2) !important;
 }
 .urlbarView-title {
+  color: var(--gb-fg2) !important;
+}
+.urlbarView-row[selected] .urlbarView-title {
   color: var(--gb-fg) !important;
+  font-weight: 600 !important;
 }
 
 /* ── Native tab bar: auto-hide while the Sidebery sidebar is open ──── */
