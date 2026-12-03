@@ -51,10 +51,11 @@ Ctrl+E and Ctrl+Y on web pages, hence F1 for the sidebar.
 
 ## New tab background
 
-The artwork covers the whole page. On Windows every image in `backgrounds/` is copied
-into the profile and `install.ps1` generates `chrome/backgrounds.css`, which picks one
-at random per new tab (CSS `random()` choosing a frame of a paused animation). Linux
-has no generated file, so it shows `cherry-blossom.png`.
+The artwork covers the whole page. Both installers generate `chrome/backgrounds.css`,
+which picks one image at random per new tab (CSS `random()` choosing a frame of a paused
+animation). On Windows every image in `backgrounds/` is copied into the profile; on Linux
+`chrome/img/backgrounds` is a symlink to the repo's `backgrounds/` directory. Re-run the
+platform's installer after adding or removing images.
 
 ## Syncing the Sidebery styles
 

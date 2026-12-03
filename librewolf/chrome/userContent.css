@@ -2,9 +2,9 @@
  * userContent.css — styles web-ish pages, here: the new tab page.
  * Full-window artwork on gruvbox dark hard.
  * Default image: chrome/img/cherry-blossom.png → dotfiles/backgrounds/.
- * On Windows install.ps1 generates backgrounds.css, which overrides it with a
- * random image from dotfiles/backgrounds/ per new tab. Where that file does
- * not exist the import is ignored.
+ * install.sh (Linux) and install.ps1 (Windows) generate backgrounds.css,
+ * which overrides it with a random image from dotfiles/backgrounds/ per new
+ * tab. Where that file does not exist the import is ignored.
  */
 
 @import url("backgrounds.css");
