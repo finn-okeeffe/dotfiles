@@ -51,6 +51,40 @@ New-Item -ItemType Directory -Force -Path $petDestination | Out-Null
 Copy-Item -Path 'codex/pets/rikka/pet.json', 'codex/pets/rikka/spritesheet.webp' -Destination $petDestination -Force
 ```
 
+# Shell configuration (WSL)
+
+On the WSL machine the shell start-up files link into this repository. Run these
+from the repository root after backing up any existing files:
+
+```sh
+ln -s "$PWD/zsh/.zshenv" "$HOME/.zshenv"
+ln -s "$PWD/zsh/.zprofile" "$HOME/.zprofile"
+ln -s "$PWD/zsh/.zshrc" "$HOME/.zshrc"
+ln -s "$PWD/zsh/p10k-gruvbox.zsh" "$HOME/.p10k.zsh"
+ln -s "$PWD/bash/wsl.bashrc" "$HOME/.bashrc"
+```
+
+`bash/.bashrc` is the bashrc for the other Linux machine (`/home/finn`); `bash/wsl.bashrc` is the WSL one.
+
+`zsh/.zshenv` is read by every zsh, including the `zsh -c` shells that Codex and
+Claude Code run commands in. It adds `pwsh.exe` and the Windows system folders to
+`PATH`, and makes agent commands treat unmatched globs and unquoted variables the
+way bash does.
+
+## T3 Code service
+
+T3 Code runs as the systemd user service `t3code.service`, which doesn't get the
+Windows folders that WSL adds to `PATH`. `systemd/t3code.service.d/windows-path.conf`
+adds them. To install it:
+
+```sh
+mkdir -p "$HOME/.config/systemd/user/t3code.service.d"
+ln -s "$PWD/systemd/t3code.service.d/windows-path.conf" "$HOME/.config/systemd/user/t3code.service.d/"
+systemctl --user daemon-reload
+```
+
+It takes effect the next time the service restarts.
+
 # Claude Code configuration
 
 Claude Code uses the same instructions and skills as Codex, plus its own files in
