@@ -1,5 +1,5 @@
-model = "gpt-6-astra"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 approvals_reviewer = "auto_review"
 service_tier = "default"
 [projects."/home/finnokeeffe/ai-space"]
@@ -78,6 +78,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/home/finnokeeffe/Projects/dairy-nz/dairynz-dashboards"]
+trust_level = "trusted"
+
+[projects."/home/finnokeeffe/Projects/safer-farms-dashboard"]
 trust_level = "trusted"
 
 [tui]

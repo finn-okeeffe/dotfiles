@@ -15,6 +15,18 @@ ln -s "$PWD/codex/config.toml" "$HOME/.codex/config.toml"
 
 Skip the link command if `~/.codex/config.toml` already points to this repository.
 
+Codex reads user skills from `~/.agents/skills`, which links to `agent-skills`. It
+also picks up the claude.ai skills that Claude Code syncs into `agent-skills/synced/`.
+To link the skills folder:
+
+```sh
+mkdir -p "$HOME/.agents"
+ln -s "$PWD/agent-skills" "$HOME/.agents/skills"
+```
+
+Codex still reads the older `~/.codex/skills` location, but don't link
+`agent-skills` there as well. One link is enough.
+
 # Codex pets
 
 The Rikka pet is stored in `codex/pets/rikka`. Its `pet.json` uses a relative
