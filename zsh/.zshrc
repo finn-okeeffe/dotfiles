@@ -30,6 +30,11 @@ plugins=(git colorize catimg colored-man-pages command-not-found ssh uv vi-mode)
 
 source $ZSH/oh-my-zsh.sh
 
+# Asana CLI tab completion (needs compdef, which oh-my-zsh has just loaded)
+if [[ -z $AGENT_SHELL ]] && (( $+commands[asana] )); then
+  source <(asana completion zsh)
+fi
+
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -81,5 +86,9 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 
-# zoxide
-eval "$(zoxide init zsh --cmd cd)"
+# zoxide. Not for coding agents (AGENT_SHELL is set in .zshenv): there it
+# prints a "configuration issue" warning on every cd, and `cd name` can jump
+# to a different folder from its history.
+if [[ -z $AGENT_SHELL ]]; then
+  eval "$(zoxide init zsh --cmd cd)"
+fi

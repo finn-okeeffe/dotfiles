@@ -15,8 +15,7 @@ alias codex='UV_CACHE_DIR=/tmp/codex-uv-cache codex'
 
 # Asana CLI
 export PATH="$HOME/go/bin:$PATH"
-source <(asana completion zsh)
-asana completion zsh > "${fpath[1]}/_asana"
+# Tab completion for asana is loaded in .zshrc, after compinit has run.
 
 # Custom internal scripts
 export PATH="$HOME/Projects/scarlatti-tools/bin:$PATH"
