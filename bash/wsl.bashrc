@@ -57,33 +57,6 @@ eval "$(fzf --bash)"
 # Aliases
 . ~/git/dotfiles/bash/aliases.sh
 
-# Codex CLI Container
-source ~/git/dockerfiles/codex-cli/bash/codexcli.sh
-
-# Grep using markitdown
-officegrep() {
-    if [ "$#" -eq 0 ]; then
-      printf 'Usage: officegrep [grep options] PATTERN\n' >&2
-      return 2
-    fi
-    local file
-    local status=1
-    local grep_status
-    while IFS= read -r -d '' file; do
-      markitdown "$file" 2>/dev/null |
-        grep -H --label="$file" "$@"
-      grep_status=$?
-      if [ "$grep_status" -eq 0 ]; then
-        status=0
-      elif [ "$grep_status" -gt 1 ]; then
-        status=$grep_status
-      fi
-    done < <(
-      find . -type f \( -iname '*.docx' -o -iname '*.pptx' -o -iname '*.xlsx' \) -print0
-    )
-    return "$status"
-  }
-
 set -a
 source ~/.env
 set +a
