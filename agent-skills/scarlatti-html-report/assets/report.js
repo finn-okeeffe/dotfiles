@@ -1,4 +1,5 @@
-/* Scarlatti HTML report behaviour: figure and table numbering, contents list,
+/* Scarlatti HTML report behaviour: figure and table numbering, contents list
+   (sections with collapsible subsections),
    numeric table alignment, SVG charts drawn from data tables, and KaTeX maths.
    Authors never edit this file. */
 (function () {
@@ -630,10 +631,17 @@
   function buildContents() {
     const heads = Array.from(main.querySelectorAll("h2"));
     if (heads.length < 3) return;
+    // Contents list shows each h2, with its h3s nested and collapsed until
+    // the reader is in that section or opens it with the caret.
+    const all = Array.from(main.querySelectorAll("h2, h3")).filter((h) => h.tagName === "H2" || !h.closest("aside"));
     const nav = document.querySelector("nav.toc");
     const used = new Set();
     const ol = document.createElement("ol");
-    heads.forEach((h) => {
+    const links = new Map();
+    const parentOf = new Map();
+    const groups = [];
+    let group = null;
+    all.forEach((h) => {
       if (!h.id) {
         let base = h.textContent.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
         let id = base, n = 2;
@@ -644,26 +652,84 @@
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#" + h.id;
-      a.textContent = h.textContent;
-      li.appendChild(a);
-      ol.appendChild(li);
+      a.textContent = h.textContent.replace(/\s+/g, " ").trim();
+      links.set(h.id, a);
+      if (h.tagName === "H2" || !group) {
+        li.appendChild(a);
+        ol.appendChild(li);
+        group = { id: h.id, li: li, a: a, sub: null, manual: null };
+        groups.push(group);
+        parentOf.set(h.id, group);
+      } else {
+        li.appendChild(a);
+        if (!group.sub) group.sub = document.createElement("ol");
+        group.sub.appendChild(li);
+        parentOf.set(h.id, group);
+      }
     });
+
+    let current = null;
+    function show(g) {
+      if (!g.sub) return;
+      const open = g.manual !== null ? g.manual : g === current;
+      g.sub.hidden = !open;
+      g.toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    groups.forEach((g) => {
+      if (!g.sub) return;
+      g.sub.id = "toc-" + g.id;
+      const row = document.createElement("div");
+      row.className = "toc-row";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toc-toggle";
+      btn.setAttribute("aria-controls", g.sub.id);
+      btn.setAttribute("aria-label", "Subsections of " + g.a.textContent);
+      btn.addEventListener("click", () => {
+        g.manual = g.sub.hidden;
+        show(g);
+      });
+      g.toggle = btn;
+      g.li.insertBefore(row, g.a);
+      row.appendChild(g.a);
+      row.appendChild(btn);
+      g.li.appendChild(g.sub);
+      show(g);
+    });
+
     nav.innerHTML = "<p>Contents</p>";
     nav.appendChild(ol);
     nav.hidden = false;
     nav.parentElement.classList.add("has-toc");
 
+    function setActive(id) {
+      const g = parentOf.get(id);
+      if (!g) return;
+      links.forEach((a) => a.classList.remove("active"));
+      links.get(id).classList.add("active");
+      g.a.classList.add("active");
+      if (g !== current) {
+        // Moving to another section closes the previous one unless the
+        // reader opened it with the caret.
+        const prev = current;
+        current = g;
+        if (prev) {
+          if (prev.manual === false) prev.manual = null;
+          show(prev);
+        }
+        if (g.manual === false) g.manual = null;
+        show(g);
+      }
+    }
+
     if ("IntersectionObserver" in window) {
-      const links = new Map(Array.from(nav.querySelectorAll("a")).map((a) => [a.getAttribute("href").slice(1), a]));
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          links.forEach((a) => a.classList.remove("active"));
-          const a = links.get(e.target.id);
-          if (a) a.classList.add("active");
+          if (e.isIntersecting) setActive(e.target.id);
         });
       }, { rootMargin: "0px 0px -70% 0px" });
-      heads.forEach((h) => observer.observe(h));
+      all.forEach((h) => observer.observe(h));
     }
   }
 

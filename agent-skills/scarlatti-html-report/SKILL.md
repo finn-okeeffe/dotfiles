@@ -1,6 +1,6 @@
 ---
 name: scarlatti-html-report
-description: Write a one-page Scarlatti-branded HTML report, outline, brief or summary from a fixed template. You write only plain HTML content (headings, paragraphs, lists, tables); the template supplies the layout, logo, typography, contents list, figure numbering, LaTeX maths (KaTeX) and charts drawn from a data table with a chart type. Use when asked for an HTML report, web report, report outline, one-page write-up or shareable HTML summary in Scarlatti style, especially one with equations, charts or images.
+description: Write a one-page Scarlatti-branded HTML report, outline, brief or summary from a fixed template. You write only plain HTML content (headings, paragraphs, lists, tables); the template supplies the layout, logo, typography, a collapsible contents list, figure and table numbering, inline SVG diagram styling, LaTeX maths (KaTeX) and charts drawn from a data table with a chart type. Use when asked for an HTML report, web report, report outline, one-page write-up or shareable HTML summary in Scarlatti style, especially one with equations, charts, diagrams or images.
 ---
 
 # Scarlatti HTML report
@@ -49,7 +49,9 @@ Use this order. Only the `<h1>` is required.
 <h4>Minor heading</h4>
 ```
 
-Use one `<h1>`. Use `<h2>` for sections. The Scarlatti logo, footer, contents list and figure and table numbers are added automatically, so do not write them.
+Use one `<h1>`. Use `<h2>` for sections and `<h3>` for subsections. The Scarlatti logo, footer, contents list and figure and table numbers are added automatically, so do not write them.
+
+The contents list (shown beside the text on wide screens once there are three or more `<h2>`) lists every `<h2>` and, under it, its `<h3>` subheadings, except those inside a callout. Subheadings are collapsed by default: a section's subheadings open while the reader is in that section and close when they leave it, and the section stays highlighted while they are in a subsection. A caret beside a section with subheadings opens or closes them by hand, and a section opened that way stays open. Subheadings are indented on a thin guide line in smaller text. `<h4>` never appears in the contents, so keep `<h3>` headings short and meaningful.
 
 ## Building blocks
 
@@ -66,9 +68,13 @@ Use one `<h1>`. Use `<h2>` for sections. The Scarlatti logo, footer, contents li
 | Code | `<code>` inline, `<pre><code>` block |
 | Divider | `<hr>` |
 
+### Captions and numbering
+
+Every figure (image, chart or diagram) has a `<figcaption>` and every standalone table a `<caption>`. Captions sit **above** the item: write the `<figcaption>` as the figure's first child, as in the examples below. The stylesheet places it above anyway, so a caption written after the item still displays on top. The template numbers figures ("Figure 1.", "Figure 2." …) and tables ("Table 1." …) in page order, so never type numbers into captions. To refer to an item in the text, describe it ("the logic model below") rather than citing a number you have typed.
+
 ### Tables
 
-Write a plain table. Use `<caption>` for a title, which gets a "Table N." number. Header rows go in `<thead>`. Numeric columns are right-aligned automatically, and wide tables scroll on small screens.
+Write a plain table. Use `<caption>` for a title, which goes above the table and gets a "Table N." number. Header rows go in `<thead>`. Numeric columns are right-aligned automatically, and wide tables scroll on small screens.
 
 ```html
 <table>
@@ -82,12 +88,33 @@ Write a plain table. Use `<caption>` for a title, which gets a "Table N." number
 
 ```html
 <figure>
-  <img src="images/site-map.png" alt="Map of the 12 study sites">
   <figcaption>Study sites</figcaption>
+  <img src="images/site-map.png" alt="Map of the 12 study sites">
 </figure>
 ```
 
 Paths are relative to the content file. The build embeds local images in the page. Always give `alt` text and a `<figcaption>`, which gets a "Figure N." number. Use this for plots made elsewhere, such as matplotlib or R exports.
+
+### Diagrams
+
+Draw diagrams (logic models, flows, processes, frameworks) as inline `<svg>` inside a `<figure>`, not as images, so they stay sharp, searchable and editable. The figure gets a caption above it and a "Figure N." number like any other.
+
+```html
+<figure>
+  <figcaption>How the reminder schedule feeds into completion</figcaption>
+  <svg viewBox="0 0 720 200" width="720" role="img" aria-labelledby="flow-title flow-desc">
+    <title id="flow-title">Reminder schedule flow</title>
+    <desc id="flow-desc">Three steps from left to right: invitation, reminder and completed response.</desc>
+    …
+  </svg>
+  <p class="note">Source: …</p>
+</figure>
+```
+
+- Give the `<svg>` a `viewBox`, `role="img"`, a `<title>` and a `<desc>` that says in words what the diagram shows. Use `width` to cap it at its drawn size; it shrinks to fit narrow screens. Do not add `style` or `class` attributes: the template centres it and sets its text in the body font.
+- Draw in the page's figure style: Scarlatti colours only (orange `#E4813F` and teal `#1B998B` for the two main groups or stages, charcoal `#3C3C3C` for headings, muted `#5C5850` for secondary text, taupe `#726C60` for arrows and connectors, cream `#F8F4EF` and pale teal `#E6F3F2` for background panels). Use white boxes with a 2 px coloured outline and 6 px rounded corners, 16 px bold box titles with 14 px text beneath, and 13–15 px labels.
+- Keep every `id` in the SVG (title, desc, arrow `<marker>`) unique on the page, for example by prefixing it with the diagram's name.
+- Put the source or basis of the diagram in a `<p class="note">` after the `<svg>`.
 
 ### Charts
 
@@ -151,8 +178,8 @@ The template applies the Scarlatti visual rules, so you do not need to read the 
 ## Files
 
 - `assets/template.html`: the page shell (header, contents list, footer). It is filled in by the build.
-- `assets/report.css`: all styling, including print to A4.
-- `assets/report.js`: numbering, contents list, table alignment, charts and maths.
+- `assets/report.css`: all styling, including captions above figures, inline SVG diagrams and print to A4.
+- `assets/report.js`: figure and table numbering, the contents list with collapsible subsections, table alignment, charts and maths.
 - `assets/scarlatti-primary-tagline-right.png`: an unmodified copy of the logo from `scarlatti-designed-outputs`.
 - `assets/example.content.html`: a full example that uses every building block.
 - `assets/katex/`: KaTeX 0.16.11 (MIT licence) from the npm package: `katex.min.js`, `auto-render.min.js`, `katex.min.css` and the WOFF2 fonts.

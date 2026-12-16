@@ -43,6 +43,7 @@ class Checker(HTMLParser):
         self.styles = 0
         self.warnings: list[str] = []
         self.figure_stack: list[dict] = []
+        self.svg_stack: list[dict] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -57,6 +58,15 @@ class Checker(HTMLParser):
             self.h1.append("")
         if tag == "img" and not (a.get("alt") or "").strip():
             self.warnings.append(f"line {line}: <img src=\"{a.get('src', '')}\"> has no alt text.")
+        if tag == "svg":
+            if not self.svg_stack:
+                if "viewbox" not in a:
+                    self.warnings.append(f"line {line}: <svg> has no viewBox, so it cannot scale to fit the page.")
+                if not self.figure_stack:
+                    self.warnings.append(f"line {line}: <svg> is not inside a <figure>, so it gets no caption or number.")
+            self.svg_stack.append({"title": False, "line": line})
+        if tag == "title" and self.svg_stack:
+            self.svg_stack[0]["title"] = True
         if tag == "figure":
             classes = (a.get("class") or "").split()
             fig = {"chart": "chart" in classes, "table": False, "caption": False, "line": line}
@@ -74,6 +84,10 @@ class Checker(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "h1":
             self.in_h1 = False
+        if tag == "svg" and self.svg_stack:
+            svg = self.svg_stack.pop()
+            if not self.svg_stack and not svg["title"]:
+                self.warnings.append(f"line {svg['line']}: <svg> has no <title>; add <title> and <desc> for screen readers.")
         if tag == "figure" and self.figure_stack:
             fig = self.figure_stack.pop()
             if fig["chart"] and not fig["table"]:
