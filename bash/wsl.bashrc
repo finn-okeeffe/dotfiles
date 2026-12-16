@@ -9,9 +9,12 @@ fi
 if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
     PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 fi
-PATH="/mnt/c/Program Files/PowerShell/7:$HOME/.local/bin:$PATH"
-PATH="/mnt/c/Program Files/Obsidian/Obsidian:$PATH"
 export PATH
+
+# Windows programs (winget, pwsh, pwsh.exe, cmd.exe ...), shared with ~/.zshenv
+if [ -r ~/git/dotfiles/wsl/windows-path.sh ]; then
+    . ~/git/dotfiles/wsl/windows-path.sh
+fi
 
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=

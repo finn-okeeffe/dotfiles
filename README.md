@@ -67,15 +67,37 @@ ln -s "$PWD/bash/wsl.bashrc" "$HOME/.bashrc"
 `bash/.bashrc` is the bashrc for the other Linux machine (`/home/finn`); `bash/wsl.bashrc` is the WSL one.
 
 `zsh/.zshenv` is read by every zsh, including the `zsh -c` shells that Codex and
-Claude Code run commands in. It adds `pwsh.exe` and the Windows system folders to
-`PATH`, and makes agent commands treat unmatched globs and unquoted variables the
-way bash does.
+Claude Code run commands in. It makes agent commands treat unmatched globs and
+unquoted variables the way bash does, and reads `wsl/windows-path.sh`, which
+`bash/wsl.bashrc` also reads, to put Windows programs on `PATH`:
+
+- `wsl/bin`, where each command is a link to `wsl/bin/windows-exe`. That script
+  finds the Windows program for the link's name (on `PATH`, or in the usual
+  Windows folders if `PATH` lacks them) and runs it, so these work in zsh, bash,
+  `bash -c` and scripts:
+
+  | Command | Runs | Notes |
+  | --- | --- | --- |
+  | `winget`, `pwsh`, `wsl` | the `.exe` of the same name | |
+  | `cmd` | `cmd.exe` | Starts in `C:\Windows` when the current folder is in WSL, which `cmd.exe` can't use, without the UNC warning. |
+  | `explorer` | `explorer.exe` | Linux paths become Windows paths, so `explorer .` works. Always exits 0, as `explorer.exe` returns 1 even when it works. |
+  | `excel`, `word`, `powerpoint` | Office | Linux paths become Windows paths, and the program starts in the background so the terminal is free. |
+  | `obsidian` | `Obsidian.com` | Obsidian's command line, which needs Obsidian running. |
+
+  For another program, add a link, such as `ln -s windows-exe wsl/bin/wt`, and give it
+  a line in the script's `case` if its file isn't `<name>.exe` or it needs path
+  conversion or background start. `WINDOWS_EXE_DRY_RUN=1 excel file.xlsx` prints
+  what would run.
+- The PowerShell 7 and Windows system folders, for `pwsh.exe`, `cmd.exe` and so on.
+- The per-user `WindowsApps` folder, for `winget.exe`, `wt.exe` and `wsl.exe`. It is
+  found once and cached in `~/.cache/wsl-windowsapps-dir`; delete that file if the
+  Windows user folder changes.
 
 ## T3 Code service
 
 T3 Code runs as the systemd user service `t3code.service`, which doesn't get the
 Windows folders that WSL adds to `PATH`. `systemd/t3code.service.d/windows-path.conf`
-adds them. To install it:
+adds them, and `wsl/bin` for `winget` and `pwsh`. To install it:
 
 ```sh
 mkdir -p "$HOME/.config/systemd/user/t3code.service.d"

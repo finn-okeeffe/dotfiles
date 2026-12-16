@@ -1,0 +1,103 @@
+#!/bin/sh
+# Run a Windows program from WSL by a short name, so `winget`, `pwsh`, `excel`
+# and so on work in every shell, script and `bash -c` that has this folder on
+# PATH. Each command here is a link to this script; the link's name picks the
+# program. To add one, run `ln -s windows-exe <name>` in this folder: by
+# default <name> runs <name>.exe, and the case below sets anything else.
+#
+# WINDOWS_EXE_DRY_RUN=1 prints what would run instead of running it.
+
+name=${0##*/}
+if [ "$name" = windows-exe ]; then
+  echo "usage: link a command name to this script, e.g. winget -> windows-exe" >&2
+  exit 2
+fi
+
+# file:  the program's file name
+# paths: 1 turns arguments that name existing Linux files or folders into
+#        Windows paths, which Windows programs need
+# gui:   1 starts the program in the background, so the terminal is not held
+#        until the window closes
+file=$name.exe paths=0 gui=0
+case $name in
+  excel)      file=EXCEL.EXE    paths=1 gui=1 ;;
+  word)       file=WINWORD.EXE  paths=1 gui=1 ;;
+  powerpoint) file=POWERPNT.EXE paths=1 gui=1 ;;
+  explorer)   paths=1 ;;
+  obsidian)   file=Obsidian.com ;;  # the console launcher; it takes CLI commands
+esac
+
+find_exe() {
+  # 1. Anywhere on PATH, as WSL or ~/.zshenv put the Windows folders there.
+  found=$(command -v "$1" 2>/dev/null) && [ -n "$found" ] && {
+    echo "$found"; return 0
+  }
+  # 2. Usual install folders, for shells whose PATH lacks the Windows folders.
+  for dir in \
+    "/mnt/c/Program Files/PowerShell/7" \
+    /mnt/c/Users/*/AppData/Local/Microsoft/WindowsApps \
+    /mnt/c/Windows/System32 \
+    /mnt/c/Windows/System32/WindowsPowerShell/v1.0 \
+    /mnt/c/Windows \
+    "/mnt/c/Program Files/Microsoft Office/root/Office16" \
+    "/mnt/c/Program Files (x86)/Microsoft Office/root/Office16" \
+    "/mnt/c/Program Files/Obsidian" \
+    /mnt/c/Users/*/AppData/Local/Programs/Obsidian
+  do
+    [ -f "$dir/$1" ] && { echo "$dir/$1"; return 0; }
+  done
+  return 1
+}
+
+if ! exe=$(find_exe "$file"); then
+  echo "$name: cannot find $file in PATH or the usual Windows folders" >&2
+  exit 127
+fi
+
+if [ "$paths" = 1 ]; then
+  for arg do
+    shift
+    case $arg in
+      -*) ;;
+      *) [ -e "$arg" ] && arg=$(wslpath -aw "$arg") ;;
+    esac
+    set -- "$@" "$arg"
+  done
+fi
+
+# cmd.exe cannot use a \\wsl.localhost folder: it warns and starts in the
+# Windows folder instead, so start it there quietly.
+if [ "$name" = cmd ]; then
+  case $PWD in
+    /mnt/[a-z]|/mnt/[a-z]/*) ;;
+    *) cd /mnt/c/Windows 2>/dev/null ;;
+  esac
+fi
+
+if [ -n "$WINDOWS_EXE_DRY_RUN" ]; then
+  printf '%s' "$exe"
+  printf ' [%s]' "$@"
+  echo
+  exit 0
+fi
+
+interop=/proc/sys/fs/binfmt_misc/WSLInterop
+[ -e "$interop" ] || interop=$interop-late
+if ! { [ -r "$interop" ] && read -r state < "$interop" && [ "$state" = enabled ]; }; then
+  echo "$name: WSL interop is off, so Windows programs cannot run." >&2
+  echo "$name: run 'wsl.exe --shutdown' from Windows, or check [interop] in /etc/wsl.conf" >&2
+  exit 126
+fi
+
+if [ "$gui" = 1 ]; then
+  setsid "$exe" "$@" </dev/null >/dev/null 2>&1 &
+  exit 0
+fi
+
+if [ "$name" = explorer ]; then
+  # explorer.exe exits with 1 even when it works, so don't pass that on.
+  "$exe" "$@"
+  exit 0
+fi
+
+exec "$exe" "$@"
