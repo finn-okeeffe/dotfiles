@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full Stop"
+  short_description: "Finish and prove the work, then stop before merging or sending"
+  default_prompt: "Use $full-stop to make this ready for me to merge or send."

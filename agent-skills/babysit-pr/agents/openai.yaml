@@ -1,0 +1,4 @@
+interface:
+  display_name: "Babysit PR"
+  short_description: "Watch a PR through CI and Codex review, and fix real findings"
+  default_prompt: "Use $babysit-pr to watch this PR through CI and review until it is ready."

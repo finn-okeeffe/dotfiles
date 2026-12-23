@@ -27,6 +27,27 @@ ln -s "$PWD/agent-skills" "$HOME/.agents/skills"
 Codex still reads the older `~/.codex/skills` location, but don't link
 `agent-skills` there as well. One link is enough.
 
+# Workflow skills from tstack
+
+Nine skills in `agent-skills` are adapted from
+[t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT, copied at commit
+`b4260d8`; licence in `agent-skills/LICENSE-tstack.txt`). `council` was left out.
+
+| Skill | Say | What it does | Changed from tstack |
+| --- | --- | --- | --- |
+| `full-stop` | "full stop" | Finishes the work and stops before the last step. | Adds a deliverable mode: a report, deck or analysis is proved and packaged, and never sent, uploaded or published. |
+| `full-send` | "full send" | Takes a change to a merged PR unattended. | Asks before a merge that releases to production, deletes data or changes a suppression or privacy rule. |
+| `sol-loop` | "sol loop" | Reviews the work with a model from another provider until both agree. | Reviewer is GPT-6.3 Astra (high) for Claude's work and Claude Opus 5.6 (high) for OpenAI models' work. Astra falls back to Claude Fable 5.2 (medium) when OpenAI limits run out. Adds briefs for analysis code the reviewer cannot run and for documents, and rules on what the reviewer may see. |
+| `catch-up` | "catch up" | Gets back into an old thread: drops it, or updates it and summarises. | Also checks Asana, shared files, messages, data releases and NeSI jobs, all read-only. |
+| `babysit-pr` | "babysit" | Watches a PR through CI and review. | Review bot is Codex. `scripts/pr-wait` reads Codex's review state. |
+| `file-pr` | "file a PR" | Files a short PR that leads with the problem. | Base is the default branch, not always `main`. Privacy check covers client data and unsuppressed counts. |
+| `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. | Also checks whether the data or its rules moved. |
+| `takeover` | "take over" | Finishes someone else's PR, branch or thread and keeps their credit. | Covers a colleague's file in a shared folder. |
+| `leaving-pr-comments` | (automatic) | Formats comments an agent posts on GitHub. | Bot commands such as `@codex review` are posted without the attribution note. |
+
+`pr-wait` needs the GitHub CLI signed in. Run it with
+`uv run --no-project python agent-skills/babysit-pr/scripts/pr-wait <pr>`.
+
 # Codex pets
 
 The Rikka pet is stored in `codex/pets/rikka`. Its `pet.json` uses a relative

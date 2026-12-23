@@ -1,0 +1,4 @@
+interface:
+  display_name: "Takeover"
+  short_description: "Finish another person's PR, branch, or thread and keep their credit"
+  default_prompt: "Use $takeover to finish this work and preserve the original credit."
