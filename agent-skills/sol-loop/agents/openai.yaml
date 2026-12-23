@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sol Loop"
+  short_description: "Loop a cross-provider review until both agents agree"
+  default_prompt: "Use $sol-loop to review this work with a model from another provider."
