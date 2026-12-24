@@ -87,10 +87,10 @@ zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 
 # opencode
-export PATH=/home/finn/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
 # Added by LM Studio CLI tool (lms)
-export PATH="$PATH:/home/finn/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 
 # zoxide. Not for coding agents (AGENT_SHELL is set in .zshenv): there it
 # prints a "configuration issue" warning on every cd, and `cd name` can jump

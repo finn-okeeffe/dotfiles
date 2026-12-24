@@ -113,14 +113,14 @@ if ! shopt -oq posix; then
 fi
 
 # Path
-export PATH=$PATH:/home/finn/.local/bin
+export PATH=$PATH:$HOME/.local/bin
 
 # XDG
-export XDG_DATA_DIRS=$XDG_DATA_DIRS:/home/finn/.local/share/flatpak/exports/share
+export XDG_DATA_DIRS=$XDG_DATA_DIRS:$HOME/.local/share/flatpak/exports/share
 export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share
 
 # Oh-my-posh
-eval "$(oh-my-posh init bash --config /home/finn/git/dotfiles/oh-my-posh/oh-my-posh.omp.json)"
+eval "$(oh-my-posh init bash --config $HOME/git/dotfiles/oh-my-posh/oh-my-posh.omp.json)"
 
 # Default editor
 export EDITOR="nvim"
@@ -134,7 +134,7 @@ LESSOPEN="|lesspipe.sh %s"; export LESSOPEN  # (sh like shells)
 export LESS="-R"
 
 # opencode
-export PATH=/home/finn/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
 # Environment variables
 if [[ -r "$HOME/.env" ]]; then
