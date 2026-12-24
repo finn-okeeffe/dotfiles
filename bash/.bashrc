@@ -119,9 +119,6 @@ export PATH=$PATH:$HOME/.local/bin
 export XDG_DATA_DIRS=$XDG_DATA_DIRS:$HOME/.local/share/flatpak/exports/share
 export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share
 
-# Oh-my-posh
-eval "$(oh-my-posh init bash --config $HOME/git/dotfiles/oh-my-posh/oh-my-posh.omp.json)"
-
 # Default editor
 export EDITOR="nvim"
 export VISUAL="nvim"
