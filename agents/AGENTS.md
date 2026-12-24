@@ -5,7 +5,7 @@ You are in a Windows Subsystem for Linux (WSL) environment. Some windows feature
 - Always run python through `uv`, using virtual environments rather than system installations. This includes scripts bundled with skills: use `uv run --no-project python <script>` for standard-library scripts, and `uv run <script>` for scripts that declare their dependencies in a PEP 723 header.
 
 # Sharepoint
-Never modify anything in sharepoint (or symlinked to a file or folder in sharepoint) without express user permission. Do not create temporary files, scripts, or audit files in sharepoint unless explicitly to - these should remain outside sharepoint.
+Never modify anything in sharepoint (or symlinked to a file or folder in sharepoint) without express user permission. Do not create temporary files, scripts, or audit files in sharepoint unless explicitly told to - these should remain outside sharepoint.
 
 # Pull requests
 Never merge a pull request without explicit approval from the user given after the PR has been opened. Prior approval to complete a task is not approval to merge unreviewed PRs needed for that task.
@@ -21,4 +21,4 @@ You can hear audio directly. Whenever you are asked to analyse audio, listen to 
 Do not say you cannot listen, or fall back to signal analysis, without trying this first. If it fails, report the error.
 
 # Mathematics
-When presenting mathematics, do not assume I already have the notation of the notation you used. Explain notation as you go, and motivate each equation or put it in context with at least a sentence. I should be able to understand it even if I skip all progress updates.
+When presenting mathematics, do not assume I already know the notation you used. Explain notation as you go, and motivate each equation or put it in context with at least a sentence. I should be able to understand it even if I skip all progress updates.
